@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
-import { AlertTriangle, ChevronRight, FileText, Info, Pencil, Star } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AlertTriangle, ChevronRight, FileText, Info, Link2, Pencil, Star } from "lucide-react";
 import { fmt } from "@/lib/aggregate";
 import { getBoard, getBoards, getRoadmap, getTest } from "@/lib/data";
 import {
@@ -16,7 +16,7 @@ import {
   testsToPrepare,
   type UniMatch,
 } from "@/lib/matching";
-import { saveProfile } from "@/lib/profile";
+import { decodeShare, encodeShare, saveProfile } from "@/lib/profile";
 import type { Profile } from "@/lib/schemas";
 import { ConfidenceBadge } from "./ConfidenceBadge";
 import { Disclaimer } from "./Disclaimer";
@@ -34,6 +34,14 @@ const SECTIONS = [
 
 export function PlanView() {
   const p = useProfile();
+  // Opening a share link (#p=...) loads that plan into this browser, then cleans the URL.
+  useEffect(() => {
+    const m = location.hash.match(/^#p=([\w-]+)$/);
+    if (!m) return;
+    const shared = decodeShare(m[1]);
+    if (shared) saveProfile(shared);
+    history.replaceState(null, "", location.pathname);
+  }, []);
   if (p === undefined) return <p className="text-muted">Loading your plan…</p>;
   if (p === null)
     return (
@@ -53,6 +61,14 @@ export function PlanView() {
 
 function Plan({ p }: { p: Profile }) {
   const [msg, setMsg] = useState<string | null>(null);
+  const [shared, setShared] = useState(false);
+  const share = () => {
+    const url = `${location.origin}/plan#p=${encodeShare(p)}`;
+    navigator.clipboard
+      .writeText(url)
+      .then(() => setShared(true))
+      .catch(() => window.prompt("Copy this link", url));
+  };
   const stage = getRoadmap().stages.find((s) => s.id === p.stage)!;
   const group = getBoards().groups.hssc.find((g) => g.id === p.hsscGroup);
   const matches = formulasForProfile(p);
@@ -80,9 +96,14 @@ function Plan({ p }: { p: Profile }) {
       <header className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="h1">Your plan</h1>
-          <Link href="/start" className="btn-secondary">
-            <Pencil size={16} aria-hidden /> Edit answers
-          </Link>
+          <div className="no-print flex flex-wrap gap-2">
+            <button type="button" className="btn-secondary" onClick={share} aria-describedby="share-note">
+              <Link2 size={16} aria-hidden /> {shared ? "Link copied" : "Share plan"}
+            </button>
+            <Link href="/start" className="btn-secondary">
+              <Pencil size={16} aria-hidden /> Edit answers
+            </Link>
+          </div>
         </div>
         <p className="text-muted">
           {[stage.label, group?.label, getBoard(p.boardId)?.name, p.fields.map(fieldName).join(" + ")].filter(Boolean).join(" · ")}
@@ -95,6 +116,9 @@ function Plan({ p }: { p: Profile }) {
             </span>
           </p>
         )}
+        <p id="share-note" className="sr-only">
+          The share link includes your stage, group and fields, but not your marks.
+        </p>
         <nav aria-label="Plan sections" className="no-print flex flex-wrap gap-2">
           {SECTIONS.map(([id, label]) => (
             <a key={id} href={`#${id}`} className="chip min-h-11 px-4 hover:border-primary">

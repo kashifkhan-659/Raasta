@@ -86,3 +86,23 @@ export function clearDraft(): void {
     /* storage unavailable */
   }
 }
+
+/** Share link payload: the profile WITHOUT marks, as base64url JSON (lives in the URL hash, never sent to a server). */
+export function encodeShare(p: Profile): string {
+  const { marks: _marks, isSample: _s, ...rest } = p;
+  void _marks;
+  void _s;
+  const bytes = new TextEncoder().encode(JSON.stringify(rest));
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+export function decodeShare(code: string): Profile | null {
+  try {
+    const bin = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
+    const json = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+    const r = ProfileSchema.safeParse(JSON.parse(json));
+    return r.success ? { ...r.data, marks: undefined, isSample: undefined } : null;
+  } catch {
+    return null;
+  }
+}
