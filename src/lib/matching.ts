@@ -108,7 +108,7 @@ export function milestonesFor(p: Profile): StageGroup[] {
         .filter((m) => m.stage === s.id)
         .filter((m) => m.fields.includes("all") || overlaps(m.fields, p.fields))
         .filter((m) => !m.domicile?.includes("punjab") || isPunjabOrUnknown(p.domicile))
-        .map((m) => (m.kind === "derived" ? { ...m, derivedRows: derive(m, p) } : m))
+        .map((m): PlanMilestone => (m.kind === "derived" ? { ...m, derivedRows: derive(m, p) } : m))
         .filter((m) => m.kind !== "derived" || (m.derivedRows?.length ?? 0) > 0),
     }));
 }

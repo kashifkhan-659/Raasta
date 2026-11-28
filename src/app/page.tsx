@@ -1,69 +1,77 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Calculator, CheckCircle2, ClipboardList, GraduationCap, Map, ShieldCheck } from "lucide-react";
+import { SampleButton } from "@/components/SampleButton";
+import { getScholarships, getTests, getUniversities } from "@/lib/data";
 
 export default function Home() {
+  const unis = getUniversities().filter((u) => u.sector !== "mixed").length;
+  const features = [
+    { Icon: Map, title: "A roadmap from where you are", text: "Class 9–10, 11, 12 or finished: see what to do now and what comes next." },
+    { Icon: Calculator, title: "Your estimated aggregate", text: "Each university's own formula, and the test score you need for a target." },
+    { Icon: ClipboardList, title: "Tests to prepare", text: `${getTests().length} entry tests, grouped by the universities on your shortlist.` },
+    { Icon: GraduationCap, title: "Scholarships, live-checked", text: "AI reads the official page on demand and quotes what it found." },
+  ];
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex flex-col gap-12">
+      <section className="flex max-w-[720px] flex-col gap-5 pt-4 sm:pt-10">
+        <h1 className="h1">
+          Matric se university tak,
+          <br />
+          <span className="text-primary">one clear path.</span>
+        </h1>
+        <p className="text-lg text-muted">
+          Find your entry tests, calculate your estimated aggregate, and see scholarships for Pakistani universities, with a source for every number.
+        </p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Link href="/start" className="btn-primary text-lg">
+            Start, takes 2 minutes
+          </Link>
+          <SampleButton />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-muted">
+          <li className="flex items-center gap-1.5">
+            <CheckCircle2 size={18} className="text-success" aria-hidden /> {unis} universities + MBBS/BDS
+          </li>
+          <li className="flex items-center gap-1.5">
+            <CheckCircle2 size={18} className="text-success" aria-hidden /> every number sourced
+          </li>
+          <li className="flex items-center gap-1.5">
+            <CheckCircle2 size={18} className="text-success" aria-hidden /> no signup
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="what" className="flex flex-col gap-4">
+        <h2 id="what" className="h2">
+          What you get
+        </h2>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {features.map(({ Icon, title, text }) => (
+            <li key={title} className="card flex gap-4">
+              <Icon className="mt-1 shrink-0 text-primary" aria-hidden />
+              <div>
+                <h3 className="font-bold">{title}</h3>
+                <p className="text-muted">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="why" className="card flex flex-col gap-3 bg-primary-soft">
+        <h2 id="why" className="h3 flex items-center gap-2">
+          <ShieldCheck className="text-primary" aria-hidden /> Why trust Raasta?
+        </h2>
+        <p>
+          Popular prep sites often disagree. We found UET&apos;s formula listed four different ways and an MDCAT pattern that the official PMDC notice contradicts. Raasta shows where every number came from, how sure we are, and refuses to calculate with formulas we couldn&apos;t confirm.
+        </p>
+        <p className="text-sm text-muted">
+          {getUniversities().length} admission routes, {getTests().length} tests and {getScholarships().length} scholarships, each with sources.
+        </p>
+        <Link href="/about" className="link self-start">
+          How we check our data →
+        </Link>
+      </section>
     </div>
   );
 }
