@@ -1,0 +1,279 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { AlertTriangle, ChevronRight, FileText, Pencil, Star } from "lucide-react";
+import { fmt } from "@/lib/aggregate";
+import { getBoard, getBoards, getRoadmap, getTest } from "@/lib/data";
+import {
+  estimateFor,
+  fieldName,
+  formulasForProfile,
+  groupWarnings,
+  milestonesFor,
+  oaLevelMilestones,
+  scholarshipsFor,
+  shortlistOf,
+  testsToPrepare,
+  type UniMatch,
+} from "@/lib/matching";
+import { saveProfile } from "@/lib/profile";
+import type { Profile } from "@/lib/schemas";
+import { ConfidenceBadge } from "./ConfidenceBadge";
+import { Disclaimer } from "./Disclaimer";
+import { MilestoneTimeline } from "./MilestoneTimeline";
+import { SampleButton } from "./SampleButton";
+import { SourceLine } from "./SourceLine";
+import { useProfile } from "./useProfile";
+
+const SECTIONS = [
+  ["roadmap", "Roadmap"],
+  ["universities", "Universities"],
+  ["tests", "Tests"],
+  ["scholarships", "Scholarships"],
+] as const;
+
+export function PlanView() {
+  const p = useProfile();
+  if (p === undefined) return <p className="text-muted">Loading your plan…</p>;
+  if (p === null)
+    return (
+      <div className="card flex max-w-[720px] flex-col items-start gap-4 py-8">
+        <h1 className="h2">Tell us where you are to see your plan</h1>
+        <p className="text-muted">Four short steps. No signup; your answers stay in your browser.</p>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/start" className="btn-primary">
+            Start
+          </Link>
+          <SampleButton />
+        </div>
+      </div>
+    );
+  return <Plan p={p} />;
+}
+
+function Plan({ p }: { p: Profile }) {
+  const [msg, setMsg] = useState<string | null>(null);
+  const stage = getRoadmap().stages.find((s) => s.id === p.stage)!;
+  const group = getBoards().groups.hssc.find((g) => g.id === p.hsscGroup);
+  const matches = formulasForProfile(p);
+  const shortlist = shortlistOf(p);
+  const { main, alsoAccepted } = testsToPrepare(p);
+  const warnings = groupWarnings(p);
+  const scholarships = scholarshipsFor(p);
+
+  const toggle = (id: string) => {
+    const on = shortlist.includes(id);
+    if (!on && shortlist.length >= 6) {
+      setMsg("You can star up to 6 universities. Remove one first.");
+      return;
+    }
+    setMsg(null);
+    saveProfile({ ...p, shortlist: on ? shortlist.filter((x) => x !== id) : [...shortlist, id] });
+  };
+
+  const starred = matches.filter((m) => shortlist.includes(m.university.id));
+  const others = matches.filter((m) => !shortlist.includes(m.university.id));
+
+  return (
+    <div className="flex flex-col gap-8 pb-24">
+      <header className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="h1">Your plan</h1>
+          <Link href="/start" className="btn-secondary">
+            <Pencil size={16} aria-hidden /> Edit answers
+          </Link>
+        </div>
+        <p className="text-muted">
+          {[stage.label, group?.label, getBoard(p.boardId)?.name, p.fields.map(fieldName).join(" + ")].filter(Boolean).join(" · ")}
+        </p>
+        {p.isSample && (
+          <p className="flex items-start gap-2 rounded-ctl bg-warning-bg p-3 text-warning" role="note">
+            <AlertTriangle size={18} className="mt-0.5 shrink-0" aria-hidden />
+            <span>
+              <strong>Sample student</strong> (Hamza, Class 12, FBISE, Pre-Engineering) with made-up marks. <Link href="/start" className="link">Enter your own</Link>.
+            </span>
+          </p>
+        )}
+        <nav aria-label="Plan sections" className="no-print flex flex-wrap gap-2">
+          {SECTIONS.map(([id, label]) => (
+            <a key={id} href={`#${id}`} className="chip min-h-11 px-4 hover:border-primary">
+              {label}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      {warnings.length > 0 && (
+        <section aria-labelledby="groups" className="card flex flex-col gap-2 border-warning bg-warning-bg">
+          <h2 id="groups" className="h3 flex items-center gap-2 text-warning">
+            <AlertTriangle size={20} aria-hidden /> Check your group
+          </h2>
+          <p className="text-sm">Information only, not a decision about your eligibility.</p>
+          <ul className="flex flex-col gap-2">
+            {warnings.map((w) => (
+              <li key={w.text} className="flex flex-col gap-0.5">
+                <span className={w.kind === "mismatch" ? "font-bold" : ""}>{w.text}</span>
+                {w.sources[0] && <SourceLine source={w.sources[0]} />}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section id="roadmap" aria-labelledby="roadmap-h" className="flex scroll-mt-20 flex-col gap-4">
+        <h2 id="roadmap-h" className="h2">
+          Roadmap
+        </h2>
+        <MilestoneTimeline groups={milestonesFor(p)} oa={oaLevelMilestones(p)} />
+      </section>
+
+      <section id="universities" aria-labelledby="uni-h" className="flex scroll-mt-20 flex-col gap-4">
+        <div>
+          <h2 id="uni-h" className="h2">
+            Universities for {p.fields.map(fieldName).join(" + ")}
+          </h2>
+          <p className="text-muted">Star up to 6 for your shortlist. Your tests and summary follow the shortlist.</p>
+        </div>
+        {msg && (
+          <p role="alert" className="text-danger">
+            {msg}
+          </p>
+        )}
+        <ul className="flex flex-col gap-3">
+          {[...starred, ...others].map((m) => (
+            <UniRow key={m.university.id} m={m} p={p} starred={shortlist.includes(m.university.id)} onToggle={() => toggle(m.university.id)} />
+          ))}
+        </ul>
+      </section>
+
+      <section id="tests" aria-labelledby="tests-h" className="flex scroll-mt-20 flex-col gap-4">
+        <h2 id="tests-h" className="h2">
+          Tests to prepare
+        </h2>
+        {main.length === 0 ? (
+          <p className="text-muted">Star some universities above to see which tests they use.</p>
+        ) : (
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {main.map((g) => (
+              <li key={g.test.id}>
+                <Link href={`/tests/${g.test.id}`} className="card flex h-full items-center justify-between gap-2 hover:border-primary">
+                  <span>
+                    <span className="block font-bold">{g.test.name}</span>
+                    <span className="text-sm text-muted">Main test for {g.universities.map((u) => u.name).join(", ")}</span>
+                  </span>
+                  <ChevronRight className="shrink-0 text-primary" size={18} aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        {alsoAccepted.length > 0 && (
+          <p className="text-sm">
+            <span className="font-medium">Also accepted: </span>
+            {alsoAccepted.map((g, i) => (
+              <span key={g.test.id}>
+                {i > 0 && ", "}
+                <Link href={`/tests/${g.test.id}`} className="link">
+                  {g.test.name}
+                </Link>{" "}
+                <span className="text-muted">({g.universities.map((u) => u.name).join(", ")})</span>
+              </span>
+            ))}
+          </p>
+        )}
+      </section>
+
+      <section id="scholarships" aria-labelledby="sch-h" className="flex scroll-mt-20 flex-col gap-4">
+        <h2 id="sch-h" className="h2">
+          Scholarships that fit you
+        </h2>
+        {scholarships.length === 0 ? (
+          <p className="text-muted">No scholarships in our list match your stage and domicile yet.</p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {scholarships.map(({ scholarship: s, timing, notes }) => (
+              <li key={s.id} className="card flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  <Link href={`/scholarships#${s.id}`} className="link font-bold">
+                    {s.name}
+                  </Link>
+                  <span className="block text-sm text-muted">
+                    {s.provider}
+                    {timing === "later" && " · for later"}
+                    {notes.map((n) => ` · ${n}`)}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <Link href="/scholarships" className="link self-start">
+          All scholarships and live check →
+        </Link>
+      </section>
+
+      <Disclaimer />
+
+      <div className="no-print fixed inset-x-0 bottom-0 z-10 border-t border-line bg-bg/95 p-3 backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:p-0">
+        <Link href="/summary" className="btn-primary w-full text-lg sm:w-auto">
+          <FileText size={20} aria-hidden /> Generate my summary
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function UniRow({ m, p, starred, onToggle }: { m: UniMatch; p: Profile; starred: boolean; onToggle: () => void }) {
+  const u = m.university;
+  const f = m.formulas.find((x) => x.computable) ?? m.formulas[0];
+  const est = f ? estimateFor(p, f) : null;
+  const tests = f ? f.testIds : (u.testIds ?? []);
+  const testNames = tests.map((t) => getTest(t)?.name.replace(/\s*\(.*\)$/, "") ?? t);
+
+  let status: React.ReactNode;
+  if (!f) status = <span className="text-muted">No published formula. See requirements.</span>;
+  else if (est?.result.status === "ok")
+    status = (
+      <span>
+        Your estimate <strong className="text-lg tabular">{fmt(est.result.aggregate)}%</strong>
+      </span>
+    );
+  else if (est?.result.status === "not-computable") status = <span className="text-warning">Formula not confirmed, see why</span>;
+  else if (est?.result.status === "missing-input")
+    status = (
+      <span className="text-muted">
+        Add {est.result.missing.includes("test") ? `a ${testNames.slice(0, 3).join(", ")} score` : "your marks"} to estimate
+      </span>
+    );
+  else status = <span className="text-danger">Check the marks you entered</span>;
+
+  return (
+    <li className="card flex items-start gap-3">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-pressed={starred}
+        aria-label={`${starred ? "Remove" : "Add"} ${u.name} ${starred ? "from" : "to"} shortlist`}
+        className="flex size-11 shrink-0 items-center justify-center rounded-ctl hover:bg-primary-soft"
+      >
+        <Star size={22} className={starred ? "fill-accent text-warning" : "text-muted"} aria-hidden />
+      </button>
+      <Link href={`/universities/${u.id}#calculator`} className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <span className="min-w-0">
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="font-bold">{u.name}</span>
+            <ConfidenceBadge level={u.confidence} link={false} />
+          </span>
+          <span className="block text-sm text-muted">
+            {testNames.join(" / ")}
+            {f && m.formulas.length > 1 && ` · ${f.label}`}
+          </span>
+        </span>
+        <span className="flex items-center gap-1 text-sm">
+          {status}
+          <ChevronRight size={18} className="shrink-0 text-primary" aria-hidden />
+        </span>
+      </Link>
+    </li>
+  );
+}

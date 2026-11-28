@@ -78,3 +78,11 @@ export function onProfileChange(cb: () => void): () => void {
     window.removeEventListener("storage", cb);
   };
 }
+
+export function clearDraft(): void {
+  try {
+    localStorage.removeItem(DRAFT_KEY);
+  } catch {
+    /* storage unavailable */
+  }
+}

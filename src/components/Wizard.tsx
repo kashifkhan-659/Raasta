@@ -8,7 +8,7 @@ import { MarksInput, PercentileInput, marksError, toMarks, type MarksDraft } fro
 import { Stepper } from "./Stepper";
 import { getBoards, getCareers, getRoadmap, getTest } from "@/lib/data";
 import { formulasForProfile } from "@/lib/matching";
-import { clearProfile, loadDraft, loadProfile, saveDraft, saveProfile } from "@/lib/profile";
+import { clearDraft, clearProfile, loadDraft, loadProfile, saveDraft, saveProfile } from "@/lib/profile";
 import { ProfileSchema, type FieldId, type Profile, type Stage, type TestScore } from "@/lib/schemas";
 
 type TestDraft = MarksDraft | { percentile: string };
@@ -152,6 +152,7 @@ export function Wizard() {
     const { profile, error } = toProfile(d);
     if (!profile) return setError(error ?? "Something is missing.");
     if (!saveProfile(profile)) return setError("Your browser blocked saving. Turn off private mode or allow site storage.");
+    clearDraft();
     router.push("/plan");
   };
 
@@ -159,6 +160,7 @@ export function Wizard() {
     const { profile, error } = toProfile({ ...d, ssc: EMPTY_MARKS, hssc: EMPTY_MARKS, tests: {} });
     if (!profile) return setError(error ?? "Something is missing.");
     saveProfile(profile);
+    clearDraft();
     router.push("/plan");
   };
 
