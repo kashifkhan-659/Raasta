@@ -63,6 +63,9 @@
 5. Benazir (ex-Ehsaas) scholarship: is a 2026-27 round open? Official page URL?
 6. PEEF official website URL.
 7. Do we add academies later? (User undecided. Default: no.)
+8. HEC Need-Based `checkUrl` returns no readable text (SharePoint page). Find an HEC page with plain HTML text, or disable live-check for it.
+9. Honhaar `checkUrl` (punjab.gov.pk/node/6433) still describes session 2024-25: find the current page.
+10. IBA NTHP page says the form is open "7 October 2026 to 15 December 2027" (likely a typo on IBA's page). We show it verbatim.
 
 ## Gotchas learned during research
 
@@ -83,3 +86,4 @@
 - **2026-11-28 (build):** Phases 0–6 built locally in one block: scaffold, schemas/data/calculator (all fixtures pass), matching/quiz/live-check/summary (65 tests), layout + landing + about, wizard + quiz, plan, universities + calculator, tests, scholarships + live-check API, summary API + print view. Lint, typecheck and build clean. QA'd on a local prod server: sample → plan → NUST 74.23% / 77.70% for 80 ✓; wizard → plan with Pre-Medical+engineering warning ✓; no-key fallbacks for summary and live-check ✓; no horizontal overflow at 360 px on any page ✓; no console errors ✓.
   **Not done yet (needs the owner):** create the public GitHub repo and push; import into Vercel; set `GROQ_API_KEY` (+ optional `GROQ_MODEL`, `NEXT_PUBLIC_REPO_URL`); test live-check/AI summary with a real key; real student interviews (`docs/validation.md`); Phase 7 data verification pass; README live URL, screenshots, quotes, name.
 - **2026-11-28 (tweaks, uncommitted):** GIKI made computable (5/10/85, D21) + data test; "Check the official site" links for unconfirmed/no-formula universities (D22); README/plan GIKI references updated; `.gitattributes` (`eol=lf`) added because the repo has mixed CRLF/LF. Lint, typecheck, 68 tests, build pass; checked in browser. **Not committed**, per owner (first commit at 8 PM). Next: owner gives Groq key → test AI paths; full UI redesign.
+- **2026-11-28 (night, pushed to GitHub):** Repo live at github.com/kashifkhan-659/Raasta. Groq key in `.env.local`. AI summary works (~3 s, source "ai"); AI sometimes skips a section, so skipped sections now fall back to standard text. Live-check: LUMS NOP open (evidence ok), IBA NTHP open, GIKI open, LUMS aid ok, Honhaar not-stated, HEC unverified (no readable text). **Groq free tier rate-limits (429) after ~4 rapid calls**: one short retry added; beyond that the app falls back cleanly. Upgrade Groq tier or space out demo clicks.
