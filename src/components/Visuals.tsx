@@ -1,20 +1,22 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { officialAsset, uniTint } from "@/lib/theme";
+import { logoOnDark, officialAsset, uniTint } from "@/lib/theme";
 import type { FieldId, Stage } from "@/lib/schemas";
 
 /** Official logo on a white tile if the owner added one (docs/ui.md §6), else our monogram badge. */
 export function UniBadge({ id, name, size = 56, className = "" }: { id: string; name: string; size?: number; className?: string }) {
-  const logo = officialAsset(id).logo;
+  const { logo, logoAspect = 1 } = officialAsset(id);
   const ring = uniTint(id).ink;
+  // Wide wordmarks get a wider tile (never cropped); square crests stay square.
+  const width = logo ? Math.round(size * Math.min(2.4, Math.max(1, logoAspect * 0.8))) : size;
   return (
     <span
-      className={`badge-pop inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[28%] bg-surface ${className}`}
-      style={{ width: size, height: size, boxShadow: `0 0 0 2px ${ring}33` }}
+      className={`badge-pop inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[22%] ${logo && logoOnDark(id) ? "bg-primary" : "bg-white"} ${className}`}
+      style={{ width, height: size, borderRadius: Math.round(size * 0.24), boxShadow: `0 0 0 2px ${ring}33` }}
     >
       {logo ? (
-        <Image src={logo} alt={`${name} logo`} width={size} height={size} className="size-full object-contain p-1.5" />
+        <Image src={logo} alt={`${name} logo`} width={width} height={size} className="size-full object-contain p-[8%]" />
       ) : (
         <Image src={`/assets/universities/${id}.svg`} alt={`${name} badge`} width={size} height={size} className="size-full" />
       )}
@@ -24,7 +26,7 @@ export function UniBadge({ id, name, size = 56, className = "" }: { id: string; 
 
 /** Detail-page header: official campus photo under a teal gradient, else the contours pattern on the university tint. */
 export function UniHero({ id, children }: { id: string; children: ReactNode }) {
-  const photo = officialAsset(id).photo;
+  const { photo, photoCredit } = officialAsset(id);
   const tint = uniTint(id);
   return (
     <div className="relative overflow-hidden rounded-card border border-line" style={{ backgroundColor: tint.soft }}>
@@ -32,13 +34,26 @@ export function UniHero({ id, children }: { id: string; children: ReactNode }) {
       {photo ? (
         <>
           <Image src={photo} alt="" fill sizes="(min-width: 1040px) 1040px, 100vw" className="object-cover" />
-          {/* Strong overlay keeps text contrast >= 4.5:1 on any photo. */}
-          <div aria-hidden className="absolute inset-0 bg-linear-to-t from-primary via-primary/90 to-primary/70" />
+          {/* Dark where the text sits (left), photo shows through on the right; text contrast stays >= 4.5:1. */}
+          <div aria-hidden className="absolute inset-0 bg-linear-to-t from-primary via-primary/85 to-primary/25 sm:bg-linear-to-r sm:via-primary/80 sm:to-primary/20" />
         </>
       ) : (
         <div aria-hidden className="bg-contours absolute inset-0" />
       )}
-      <div className={`relative flex flex-col gap-3 p-5 sm:p-8 ${photo ? "text-white [&_.text-muted]:text-white/85" : ""}`}>{children}</div>
+      <div className={`relative flex flex-col gap-3 p-5 sm:p-8 ${photo ? "min-h-56 justify-end text-white sm:min-h-72 [&_.text-muted]:text-white/85" : ""}`}>
+        {children}
+        {photo && photoCredit && (
+          <p className="text-xs text-white/80">
+            Campus photo:{" "}
+            <a href={photoCredit.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
+              {photoCredit.author ? `${photoCredit.author}, ` : ""}
+              {photoCredit.licence ?? photoCredit.origin}
+            </a>
+            {photoCredit.licence && photoCredit.origin !== "official website" && ", via Wikimedia Commons"}
+            {photoCredit.origin === "official website" && " (official website)"}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

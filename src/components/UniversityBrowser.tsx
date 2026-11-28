@@ -10,7 +10,8 @@ import { ConfidenceBadge } from "./ConfidenceBadge";
 import { domainOf } from "./SourceLine";
 import { useProfile } from "./useProfile";
 import { UniBadge } from "./Visuals";
-import { uniTint } from "@/lib/theme";
+import Image from "next/image";
+import { officialAsset, uniTint } from "@/lib/theme";
 
 export function UniversityBrowser() {
   const profile = useProfile();
@@ -57,11 +58,19 @@ function bestEstimate(u: University, p: NonNullable<ReturnType<typeof useProfile
 
 export function UniversityCard({ u, estimate }: { u: University; estimate?: { value: number; label: string } | null }) {
   const testIds = [...new Set([...u.formulas.flatMap((f) => f.testIds), ...(u.testIds ?? [])])];
+  const photo = officialAsset(u.id).photo;
   return (
     <Link href={`/universities/${u.id}`} className="card hover-lift relative flex h-full flex-col gap-3 overflow-hidden pt-5">
-      <span aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ backgroundColor: uniTint(u.id).ink }} />
+      {photo ? (
+        <div aria-hidden className="relative -mx-4 -mt-5 h-28 sm:-mx-6">
+          <Image src={photo} alt="" fill sizes="(min-width: 768px) 500px, 100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-linear-to-t from-surface via-surface/10 to-transparent" />
+        </div>
+      ) : (
+        <span aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ backgroundColor: uniTint(u.id).ink }} />
+      )}
       <div className="flex items-start gap-3">
-        <UniBadge id={u.id} name={u.name} size={56} />
+        <UniBadge id={u.id} name={u.name} size={56} className={`relative shadow-soft ${photo ? "-mt-10" : ""}`} />
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-bold">{u.name}</h2>
           <p className="text-sm text-muted">

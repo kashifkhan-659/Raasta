@@ -30,7 +30,12 @@ const UNI_HUE: Record<string, keyof typeof HUES> = {
 
 export const uniTint = (id: string) => HUES[UNI_HUE[id] ?? "teal"];
 
-type Official = { logo?: string; photo?: string };
+export type PhotoCredit = { origin: string; url: string; author: string | null; licence: string | null };
+type Official = { logo?: string; logoAspect?: number; photo?: string; photoCredit?: PhotoCredit };
+
+// These universities only publish a white logo (made for their dark headers): show it on a dark tile, never recoloured.
+const DARK_LOGO = new Set(["umt", "uet-lahore"]);
+export const logoOnDark = (id: string) => DARK_LOGO.has(id);
 let official: Record<string, Official> | null = null;
 /** Official logo/photo paths found at build time (next.config.ts). Empty until the owner adds files. */
 export function officialAsset(id: string): Official {
