@@ -44,6 +44,9 @@ export default async function UniversityPage({ params }: PageProps<"/universitie
           {u.fullName} · {u.city} · {u.sector}
         </p>
         <p className="text-sm text-muted">{u.verifyNote}</p>
+        <a href={u.admissionsUrl} className="link flex items-center gap-1.5 self-start" target="_blank" rel="noopener noreferrer">
+          <ExternalLink size={16} aria-hidden /> Official site: {domainOf(u.admissionsUrl)}
+        </a>
       </header>
 
       {u.noFormula && u.admissionNote && (

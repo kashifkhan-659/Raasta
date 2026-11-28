@@ -7,6 +7,7 @@ import { getCareers, getTest, getUniversities } from "@/lib/data";
 import { estimateFor } from "@/lib/matching";
 import type { FieldId, University } from "@/lib/schemas";
 import { ConfidenceBadge } from "./ConfidenceBadge";
+import { domainOf } from "./SourceLine";
 import { useProfile } from "./useProfile";
 
 export function UniversityBrowser() {
@@ -78,9 +79,9 @@ export function UniversityCard({ u, estimate }: { u: University; estimate?: { va
             Your estimate <strong className="tabular">{fmt(estimate.value)}%</strong>
           </span>
         ) : u.noFormula ? (
-          <span className="text-muted">No published formula</span>
+          <span className="text-muted">No published formula · see {domainOf(u.admissionsUrl)}</span>
         ) : u.formulas.every((f) => !f.computable) ? (
-          <span className="text-warning">Formula not confirmed</span>
+          <span className="text-warning">Formula not confirmed · check {domainOf(u.admissionsUrl)}</span>
         ) : (
           <span className="text-muted">Calculator available</span>
         )}

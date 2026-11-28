@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AlertTriangle, ChevronRight, FileText, Info, Link2, Pencil, Star } from "lucide-react";
+import { AlertTriangle, ChevronRight, ExternalLink, FileText, Info, Link2, Pencil, Star } from "lucide-react";
 import { fmt } from "@/lib/aggregate";
 import { getBoard, getBoards, getRoadmap, getTest } from "@/lib/data";
 import {
@@ -22,7 +22,7 @@ import { ConfidenceBadge } from "./ConfidenceBadge";
 import { Disclaimer } from "./Disclaimer";
 import { MilestoneTimeline } from "./MilestoneTimeline";
 import { SampleButton } from "./SampleButton";
-import { SourceLine } from "./SourceLine";
+import { SourceLine, domainOf } from "./SourceLine";
 import { useProfile } from "./useProfile";
 
 const SECTIONS = [
@@ -287,7 +287,8 @@ function UniRow({ m, p, starred, onToggle }: { m: UniMatch; p: Profile; starred:
       >
         <Star size={22} className={starred ? "fill-accent text-warning" : "text-muted"} aria-hidden />
       </button>
-      <Link href={`/universities/${u.id}#calculator`} className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <Link href={`/universities/${u.id}#calculator`} className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <span className="min-w-0">
           <span className="flex flex-wrap items-center gap-2">
             <span className="font-bold">{u.name}</span>
@@ -302,7 +303,13 @@ function UniRow({ m, p, starred, onToggle }: { m: UniMatch; p: Profile; starred:
           {status}
           <ChevronRight size={18} className="shrink-0 text-primary" aria-hidden />
         </span>
-      </Link>
+        </Link>
+        {(!f || !f.computable) && (
+          <a href={u.admissionsUrl} className="link flex items-center gap-1 self-start text-sm" target="_blank" rel="noopener noreferrer">
+            <ExternalLink size={14} aria-hidden /> Check the official site: {domainOf(u.admissionsUrl)}
+          </a>
+        )}
+      </div>
     </li>
   );
 }
