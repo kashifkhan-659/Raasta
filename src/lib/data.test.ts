@@ -70,3 +70,9 @@ describe("GIKI split (SSC 5 / HSSC 10 / test 85)", () => {
     expect(r.status === "ok" && Math.abs(r.aggregate - 72.5455) < 0.01).toBe(true);
   });
 });
+
+describe("UI assets", () => {
+  it("every university has a monogram badge (UniBadge fallback)", () => {
+    for (const u of getUniversities()) expect(fs.existsSync(path.join("public/assets/universities", `${u.id}.svg`)), u.id).toBe(true);
+  });
+});
