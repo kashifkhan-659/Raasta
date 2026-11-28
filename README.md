@@ -89,7 +89,7 @@ Without a Groq key the app still works: live-check shows "couldn't verify" and t
 
 - No login or test credentials needed.
 - Fastest path: Landing → **Try with a sample student** → My Plan → NUST → calculator → Scholarships → **Check live** → **Generate my summary**.
-- Unconfirmed formulas show a locked calculator with the reason (try GIKI). LUMS and IBA show requirements only, because they publish no formula.
+- Unconfirmed formulas show a locked calculator with the reason (try Bahria or PU). LUMS and IBA show requirements only, because they publish no formula.
 
 ## How we keep data honest
 

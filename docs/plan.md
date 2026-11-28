@@ -69,13 +69,13 @@ Legend: ☐ task · ✅ acceptance check · 📦 commit message
 ## Phase 7: Verify data, test with real students, polish (H32–H40)
 
 ☐ **Data pass** (each a separate `data:` commit). Open the official pages and upgrade or fix:
-  NUST formula (ugadmissions.nust.edu.pk) · UET formula (UET portal) · GIKI 15% split (email/phone) · Bahria BS formula · ITU per-programme · contacts for the 8 main universities (official contact pages only) · NAT pattern (nts.org.pk) · PEEF official site · Benazir scholarship current page.
+  NUST formula (ugadmissions.nust.edu.pk) · UET formula (UET portal) · GIKI 5/10 split (owner-reported; confirm with GIKI to raise to high) · Bahria BS formula · ITU per-programme · contacts for the 8 main universities (official contact pages only) · NAT pattern (nts.org.pk) · PEEF official site · Benazir scholarship current page.
 ☐ **Validation:** run the 5-minute interview + demo with 5–10 students; write `docs/validation.md` (real answers only). Fix the top 3 confusions you hear.
 ☐ **Manual QA on the live URL** (phone + desktop):
   - [ ] Sample student → plan → NUST calculator shows 74.23% and "77.70% needed for 80"
   - [ ] Fresh profile for each stage (4) and both systems (Pakistani board, O/A-levels)
   - [ ] Pre-Medical + engineering shows the group warning
-  - [ ] GIKI calculator disabled with reason; LUMS shows "no published formula"
+  - [ ] Bahria/PU calculator disabled with reason; LUMS shows "no published formula"
   - [ ] Live-check: one success, one "couldn't verify"
   - [ ] Summary: AI and fallback
   - [ ] Print summary; 320 px width; keyboard-only; 200% zoom

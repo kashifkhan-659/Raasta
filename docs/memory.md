@@ -43,19 +43,21 @@
 | D18 | AI summary rejected (→ standard) if it contains any 2+ digit / decimal number not present in FACTS | Cheap hallucination guard on numbers |
 | D19 | Live-check caches only verified results (12 h, in-memory per instance) | Transient failures shouldn't stick for 12 h |
 | D20 | "Report a mistake" link built from `NEXT_PUBLIC_REPO_URL`; hidden until set | Repo URL unknown at build time |
+| D21 | **GIKI computable: SSC 5 / HSSC 10 / test 85, medium confidence** | Owner sat the 2026 GIKI test and reports this split; matches a secondary guide. Official table is ambiguous (rows add to 130%). hsscBasis set to part1-or-full |
+| D22 | Unconfirmed / no-formula universities show a direct "Check the official site" link (plan row, card, university page header) | Owner request; students need somewhere to go when we can't calculate |
 
 ## Data status (as of 2026-11-28)
 
-**Computable (high/medium):** NUST, FAST (computing/business/engineering), COMSATS, UET Lahore (ECAT), PIEAS, NED, Air (engineering/non-engineering), UMT (general), MBBS/BDS (MDCAT).
-**Not computable (needs verification):** GIKI (15% split), Bahria BS, PU, ITU, QAU, UMT engineering.
+**Computable (high/medium):** NUST, GIKI (owner-reported split), FAST (computing/business/engineering), COMSATS, UET Lahore (ECAT), PIEAS, NED, Air (engineering/non-engineering), UMT (general), MBBS/BDS (MDCAT).
+**Not computable (needs verification):** Bahria BS, PU, ITU, QAU, UMT engineering.
 **No published formula (show requirements only):** LUMS, IBA.
 **Contacts collected (official pages):** UET, UMT, LUMS admissions, LUMS NOP. All others null.
 **Live-check enabled:** HEC Need-Based, Honhaar, LUMS NOP, IBA NTHP, GIKI aid, LUMS aid. Disabled: Benazir/Ehsaas, PEEF (no official HTML page found yet).
 
 ## Open questions
 
-1. **Deadline.** The brief says submissions close **28 Nov 2026, 8:00 AM PKT**. On 28 Nov (~10:00 PKT) the user said they have 2 days. Confirm the extension with organisers and record it here.
-2. GIKI: how is the non-test 15% split? (Email/call GIKI admissions.)
+1. **Build window (owner, 28 Nov):** 28 Nov 2026 8:00 PM PKT → 30 Nov 2026 8:00 PM PKT. Owner plans the "first commit" at 8 PM. The base app was built earlier on 28 Nov (13 local commits exist): confirm with organisers that this is allowed under "all code written after kickoff".
+2. GIKI: confirm SSC 5 / HSSC 10 with GIKI admissions (and Part-I vs full HSSC) to raise to high.
 3. NUST and UET: read the official merit pages to upgrade to high.
 4. IBCC Feb-2026 rule change (compulsory subjects only for 2026+ O-levels): confirm on ibcc.edu.pk.
 5. Benazir (ex-Ehsaas) scholarship: is a 2026-27 round open? Official page URL?
@@ -80,3 +82,4 @@
 - **2026-11-28:** Research and docs prepared (PRD, architecture, design, plan, memory, data files, calculator fixtures). Next: Phase 0 in `docs/plan.md`.
 - **2026-11-28 (build):** Phases 0–6 built locally in one block: scaffold, schemas/data/calculator (all fixtures pass), matching/quiz/live-check/summary (65 tests), layout + landing + about, wizard + quiz, plan, universities + calculator, tests, scholarships + live-check API, summary API + print view. Lint, typecheck and build clean. QA'd on a local prod server: sample → plan → NUST 74.23% / 77.70% for 80 ✓; wizard → plan with Pre-Medical+engineering warning ✓; no-key fallbacks for summary and live-check ✓; no horizontal overflow at 360 px on any page ✓; no console errors ✓.
   **Not done yet (needs the owner):** create the public GitHub repo and push; import into Vercel; set `GROQ_API_KEY` (+ optional `GROQ_MODEL`, `NEXT_PUBLIC_REPO_URL`); test live-check/AI summary with a real key; real student interviews (`docs/validation.md`); Phase 7 data verification pass; README live URL, screenshots, quotes, name.
+- **2026-11-28 (tweaks, uncommitted):** GIKI made computable (5/10/85, D21) + data test; "Check the official site" links for unconfirmed/no-formula universities (D22); README/plan GIKI references updated; `.gitattributes` (`eol=lf`) added because the repo has mixed CRLF/LF. Lint, typecheck, 68 tests, build pass; checked in browser. **Not committed**, per owner (first commit at 8 PM). Next: owner gives Groq key → test AI paths; full UI redesign.
