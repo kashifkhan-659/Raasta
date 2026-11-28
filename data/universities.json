@@ -135,18 +135,18 @@
           "id": "giki-all",
           "label": "BS Engineering / Computing / Management Sciences",
           "fields": ["engineering", "computing", "business"],
-          "weights": { "ssc": null, "hssc": null, "test": 85 },
-          "hsscBasis": "unknown",
+          "weights": { "ssc": 5, "hssc": 10, "test": 85 },
+          "hsscBasis": "part1-or-full",
           "testIds": ["giki-test"],
           "testScoreType": "marks",
           "defaultTestTotal": null,
-          "computable": false,
-          "notes": "Admission test = 85% (official). How the remaining 15% is split is unclear: GIKI's own table lists SSC 15%, O-level 15% and last qualification 15% (adds to 130%), and a secondary guide says HSSC Part-I 10% + SSC 5%."
+          "computable": true,
+          "notes": "Admission test 85% (official). SSC 5% + HSSC 10%: reported by a 2026 test-taker (project owner) and matches a secondary guide. GIKI's own table lists SSC 15%, O-level 15% and last qualification 15% (adds to 130%), so treat this split as medium confidence. Enter the test total from your result card."
         }
       ],
       "minEligibility": "HSSC routes: 60% or more in Mathematics, Physics and overall (engineering and computing); 60% overall for Management Sciences. A-level: D or above in Mathematics and Physics for engineering/computing.",
-      "confidence": "low",
-      "verifyNote": "Email or call GIKI admissions to confirm the 15% split. Until then show 'Test = 85% of merit' and no aggregate.",
+      "confidence": "medium",
+      "verifyNote": "Split SSC 5% / HSSC 10% comes from a test-taker and a secondary guide; GIKI's official table is ambiguous. Confirm with GIKI admissions to raise to high.",
       "sources": [
         { "url": "https://giki.edu.pk/admissions/admissions-undergraduates/eligibility-criteria", "kind": "official" },
         { "url": "https://parhlai.com/blog/giki-admission-2026", "kind": "secondary" }

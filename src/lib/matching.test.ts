@@ -28,7 +28,7 @@ describe("Hamza (sample)", () => {
     const s = defaultShortlist(hamza);
     expect(s.length).toBeLessThanOrEqual(6);
     expect(s).toContain("nust");
-    expect(s).not.toContain("giki");
+    expect(s.every((id) => formulasForProfile(hamza).find((m) => m.university.id === id)?.formulas.some((f) => f.computable))).toBe(true);
   });
   it("main tests grouped by university; alternatives separate", () => {
     const { main, alsoAccepted } = testsToPrepare(hamza);

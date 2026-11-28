@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import { computeAggregate } from "./aggregate";
 import { getCareers, getResources, getRoadmap, getScholarships, getTest, getTests, getUniversities, getUniversity } from "./data";
 
 describe("data integrity", () => {
@@ -59,5 +60,13 @@ describe("data integrity", () => {
   it("quiz has 8 questions", () => {
     expect(getCareers().quiz).toHaveLength(8);
     expect(getCareers().fields).toHaveLength(6);
+  });
+});
+
+describe("GIKI split (SSC 5 / HSSC 10 / test 85)", () => {
+  it("computes from data", () => {
+    const f = getUniversity("giki")!.formulas[0];
+    const r = computeAggregate(f, { ssc: { obtained: 950, total: 1100 }, hssc: { obtained: 480, total: 550 }, test: { obtained: 70, total: 100 } });
+    expect(r.status === "ok" && Math.abs(r.aggregate - 72.5455) < 0.01).toBe(true);
   });
 });
