@@ -37,3 +37,25 @@ The UI shows a badge for each level (see `docs/design.md`).
 - Using `pmdc.org.pk` as a source. It looks like a third-party guide site, not the official PMDC (`pmdc.pk`), and it shows an outdated 200-MCQ MDCAT pattern.
 - Linking pirated books or unverified YouTube videos.
 - Showing closing merits or "chance of admission". We have no verified closing-merit data.
+
+## University logos and campus photos
+
+Logos and photos belong to their respective universities or photographers and are used for identification only. Logos come from each university's official website where it allowed our fetch script, otherwise from the logo file on the university's Wikipedia article. Campus photos are freely licensed (CC / public domain) files from Wikimedia Commons, except GIKI (official website). Every photo is credited on its university page. Files and sources: `public/assets/universities-official/` and `credits.json`. No photos of people.
+
+| University | Logo source | Campus photo |
+|---|---|---|
+| nust | [Wikimedia Commons / Wikipedia](https://en.wikipedia.org/wiki/File:NUST_Vector.svg) | [Knowfahad, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:NUST_MainOffice.png) |
+| fast | [official website](https://nu.edu.pk/Content/images/Footer-Logo.png) | [Pakieditor, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:FAST_Islamabad.jpg) |
+| giki | [official website](https://giki.edu.pk/wp-content/uploads/2023/03/cropped-giki-logo-updated-192x192.png) | [official website](https://giki.edu.pk/wp-content/uploads/2023/03/Picture1.png) |
+| comsats | [Wikimedia Commons / Wikipedia](https://commons.wikimedia.org/wiki/File:COMSATS_new_logo.jpg) | [Tahirakram, PD](https://en.wikipedia.org/wiki/File:Ciitlhr_front.jpg) |
+| uet-lahore | [official website](https://uet.edu.pk/gallery/uet-lahore-white-logo.png) | [Aahmed7, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Mainblock2.jpg) |
+| pieas | [official website](https://pieas.edu.pk/images/logo.png) | [Pakieditor, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:PIEAS_Auditorium.jpg) |
+| ned | [official website](https://www.neduet.edu.pk/logo_300x200.png) | [Syed Osaid Haq, CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Campus_NED_Aerial_view.jpg) |
+| air | [official website](https://au.edu.pk/assets/images/AULogoBlue.png) | [Atta Aslam, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Air_University_Main_Campus,_Islamabad.jpg) |
+| umt | [official website](https://umt.edu.pk/images/umt-logo.png) | [Zahid9910, CC0](https://commons.wikimedia.org/wiki/File:UMT_Main_Campus.jpg) |
+| bahria | [official website](https://bahria.edu.pk/Content/images/bu_logo.png) | [UzEE, CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Bahria_nc_isb.jpg) |
+| pu | [official website](https://pu.edu.pk/temp1/img/logo.png) | [Muhammad Dawood Jawad, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Punjab_University.jpg) |
+| itu | [official website](https://itu.edu.pk/wp-content/uploads/2025/01/cropped-favicon-512X512-192x192.png) | none (pattern fallback) |
+| qau | [Wikimedia Commons / Wikipedia](https://en.wikipedia.org/wiki/File:Quaid-i-Azam_University_logo.png) | [Izharkasi, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:C.L_Quaid-e-Azam_University_Islamabad.jpg) |
+| lums | [official website](https://lums.edu.pk/sites/default/files/inline-images/LUMS%20Logo.png) | [Osman198, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Syed_Babar_Ali_School_Of_Science_And_Engineering.jpg) |
+| iba | [official website](https://iba.edu.pk/images-2026/logo-iba.jpg) | none (pattern fallback) |

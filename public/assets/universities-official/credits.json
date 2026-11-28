@@ -1,0 +1,200 @@
+{
+  "nust": {
+    "logo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/File:NUST_Vector.svg",
+      "author": null,
+      "licence": "Fair use"
+    },
+    "photo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://commons.wikimedia.org/wiki/File:NUST_MainOffice.png",
+      "author": "Knowfahad",
+      "licence": "CC BY-SA 4.0"
+    }
+  },
+  "fast": {
+    "logo": {
+      "origin": "official website",
+      "url": "https://nu.edu.pk/Content/images/Footer-Logo.png",
+      "author": null,
+      "licence": null
+    },
+    "photo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://commons.wikimedia.org/wiki/File:FAST_Islamabad.jpg",
+      "author": "Pakieditor",
+      "licence": "CC BY-SA 4.0"
+    }
+  },
+  "giki": {
+    "logo": {
+      "origin": "official website",
+      "url": "https://giki.edu.pk/wp-content/uploads/2023/03/cropped-giki-logo-updated-192x192.png",
+      "author": null,
+      "licence": null
+    },
+    "photo": {
+      "origin": "official website",
+      "url": "https://giki.edu.pk/wp-content/uploads/2023/03/Picture1.png",
+      "author": null,
+      "licence": null
+    }
+  },
+  "comsats": {
+    "logo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://commons.wikimedia.org/wiki/File:COMSATS_new_logo.jpg",
+      "author": "Aswad135",
+      "licence": "Public domain"
+    },
+    "photo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/File:Ciitlhr_front.jpg",
+      "author": "Tahirakram",
+      "licence": "PD"
+    }
+  },
+  "uet-lahore": {
+    "logo": {
+      "origin": "official website",
+      "url": "https://uet.edu.pk/gallery/uet-lahore-white-logo.png",
+      "author": null,
+      "licence": null
+    },
+    "photo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://commons.wikimedia.org/wiki/File:Mainblock2.jpg",
+      "author": "Aahmed7",
+      "licence": "CC BY-SA 4.0"
+    }
+  },
+  "pieas": {
+    "logo": {
+      "origin": "official website",
+      "url": "https://pieas.edu.pk/images/logo.png",
+      "author": null,
+      "licence": null
+    },
+    "photo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://commons.wikimedia.org/wiki/File:PIEAS_Auditorium.jpg",
+      "author": "Pakieditor",
+      "licence": "CC BY-SA 4.0"
+    }
+  },
+  "ned": {
+    "logo": {
+      "origin": "official website",
+      "url": "https://www.neduet.edu.pk/logo_300x200.png",
+      "author": null,
+      "licence": null
+    },
+    "photo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://commons.wikimedia.org/wiki/File:Campus_NED_Aerial_view.jpg",
+      "author": "Syed Osaid Haq",
+      "licence": "CC BY-SA 3.0"
+    }
+  },
+  "air": {
+    "logo": {
+      "origin": "official website",
+      "url": "https://au.edu.pk/assets/images/AULogoBlue.png",
+      "author": null,
+      "licence": null
+    },
+    "photo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_University_Main_Campus,_Islamabad.jpg",
+      "author": "Atta Aslam",
+      "licence": "CC BY-SA 4.0"
+    }
+  },
+  "umt": {
+    "logo": {
+      "origin": "official website",
+      "url": "https://umt.edu.pk/images/umt-logo.png",
+      "author": null,
+      "licence": null
+    },
+    "photo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://commons.wikimedia.org/wiki/File:UMT_Main_Campus.jpg",
+      "author": "Zahid9910",
+      "licence": "CC0"
+    }
+  },
+  "bahria": {
+    "logo": {
+      "origin": "official website",
+      "url": "https://bahria.edu.pk/Content/images/bu_logo.png",
+      "author": null,
+      "licence": null
+    },
+    "photo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahria_nc_isb.jpg",
+      "author": "UzEE",
+      "licence": "CC BY-SA 3.0"
+    }
+  },
+  "pu": {
+    "logo": {
+      "origin": "official website",
+      "url": "https://pu.edu.pk/temp1/img/logo.png",
+      "author": null,
+      "licence": null
+    },
+    "photo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://commons.wikimedia.org/wiki/File:Punjab_University.jpg",
+      "author": "Muhammad Dawood Jawad",
+      "licence": "CC BY-SA 4.0"
+    }
+  },
+  "itu": {
+    "logo": {
+      "origin": "official website",
+      "url": "https://itu.edu.pk/wp-content/uploads/2025/01/cropped-favicon-512X512-192x192.png",
+      "author": null,
+      "licence": null
+    }
+  },
+  "qau": {
+    "logo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/File:Quaid-i-Azam_University_logo.png",
+      "author": null,
+      "licence": "Fair use"
+    },
+    "photo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://commons.wikimedia.org/wiki/File:C.L_Quaid-e-Azam_University_Islamabad.jpg",
+      "author": "Izharkasi",
+      "licence": "CC BY-SA 4.0"
+    }
+  },
+  "lums": {
+    "logo": {
+      "origin": "official website",
+      "url": "https://lums.edu.pk/sites/default/files/inline-images/LUMS%20Logo.png",
+      "author": null,
+      "licence": null
+    },
+    "photo": {
+      "origin": "Wikimedia Commons / Wikipedia",
+      "url": "https://commons.wikimedia.org/wiki/File:Syed_Babar_Ali_School_Of_Science_And_Engineering.jpg",
+      "author": "Osman198",
+      "licence": "CC BY-SA 4.0"
+    }
+  },
+  "iba": {
+    "logo": {
+      "origin": "official website",
+      "url": "https://iba.edu.pk/images-2026/logo-iba.jpg",
+      "author": null,
+      "licence": null
+    }
+  }
+}
