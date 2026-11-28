@@ -56,7 +56,7 @@ scripts/test.mjs      vitest wrapper (fixes a Windows drive-letter casing issue)
 ## Run locally
 
 ```bash
-git clone <REPO URL> && cd raasta
+git clone https://github.com/kashifkhan-659/Raasta.git && cd Raasta
 npm install
 cp .env.example .env.local   # add your own GROQ_API_KEY (GROQ_MODEL optional)
 npm run dev                  # http://localhost:3000
@@ -96,7 +96,7 @@ Without a Groq key the app still works: live-check shows "couldn't verify" and t
 - Formulas, tests and scholarships were collected from official university, PMDC, HEC and IBCC pages wherever possible; secondary sites were used only to corroborate.
 - Confidence: **Verified** = read on the official page · **Reported** = several secondary sources agree · **Unconfirmed** = conflicting or unclear (not used to calculate).
 - AI never answers from memory. It only reads the official page we fetch or the facts our code computed, and its output is validated.
-- Spotted a mistake? Open an issue: `<REPO URL>/issues`.
+- Spotted a mistake? Open an issue: https://github.com/kashifkhan-659/Raasta/issues.
 
 ## Limitations
 
