@@ -37,6 +37,12 @@
 | D12 | **Academies not listed** in MVP; YouTube only after human verification | Neutrality and accuracy (user said academies "may not add") |
 | D13 | Contacts only from official pages; null otherwise | User wants email/phone, but invented contacts are harmful |
 | D14 | Students enter obtained **and** total marks | Totals differ by board/year; avoids hardcoding |
+| D15 | `cacheComponents` turned **off** in next.config | App is static JSON + client islands; Cache Components adds Date/Suspense rules with no benefit here |
+| D16 | `GROQ_MODEL` optional, defaults to `openai/gpt-oss-120b` | Owner may only supply the key; any Groq failure falls back gracefully anyway. Confirm the model is still Production |
+| D17 | Group requirements shown as info; a **mismatch** (HSSC group's soft `fields` hint doesn't include a chosen field) is shown as a warning | PRD: information, never a hard block |
+| D18 | AI summary rejected (→ standard) if it contains any 2+ digit / decimal number not present in FACTS | Cheap hallucination guard on numbers |
+| D19 | Live-check caches only verified results (12 h, in-memory per instance) | Transient failures shouldn't stick for 12 h |
+| D20 | "Report a mistake" link built from `NEXT_PUBLIC_REPO_URL`; hidden until set | Repo URL unknown at build time |
 
 ## Data status (as of 2026-11-28)
 
@@ -65,7 +71,12 @@
 - NED does **not** use Matric (weight 0).
 - LUMS deadlines are early (27 Jan 2026 for the Fall 2026 intake).
 - University sites can be slow or block bots. Always time out and fall back.
+- **Next 16.4 / Tailwind 4.3 / zod 4 / vitest 5.** Tailwind v4: custom classes must be `@utility`, not `@layer components`, to be `@apply`-able. `LayoutProps`/`PageProps` are generated: `typecheck` runs `next typegen` first.
+- **Windows:** vitest fails ("Cannot read properties of undefined (reading 'config')") when cwd has a lowercase drive letter (`d:\`). `npm test` runs `scripts/test.mjs`, which re-spawns vitest with the true path casing.
+- vitest 5 needs `@types/node` ≥ 22 (we use ^24).
 
 ## Session log
 
 - **2026-11-28:** Research and docs prepared (PRD, architecture, design, plan, memory, data files, calculator fixtures). Next: Phase 0 in `docs/plan.md`.
+- **2026-11-28 (build):** Phases 0–6 built locally in one block: scaffold, schemas/data/calculator (all fixtures pass), matching/quiz/live-check/summary (65 tests), layout + landing + about, wizard + quiz, plan, universities + calculator, tests, scholarships + live-check API, summary API + print view. Lint, typecheck and build clean. QA'd on a local prod server: sample → plan → NUST 74.23% / 77.70% for 80 ✓; wizard → plan with Pre-Medical+engineering warning ✓; no-key fallbacks for summary and live-check ✓; no horizontal overflow at 360 px on any page ✓; no console errors ✓.
+  **Not done yet (needs the owner):** create the public GitHub repo and push; import into Vercel; set `GROQ_API_KEY` (+ optional `GROQ_MODEL`, `NEXT_PUBLIC_REPO_URL`); test live-check/AI summary with a real key; real student interviews (`docs/validation.md`); Phase 7 data verification pass; README live URL, screenshots, quotes, name.

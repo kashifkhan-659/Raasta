@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { AlertTriangle, ChevronRight, FileText, Pencil, Star } from "lucide-react";
+import { AlertTriangle, ChevronRight, FileText, Info, Pencil, Star } from "lucide-react";
 import { fmt } from "@/lib/aggregate";
 import { getBoard, getBoards, getRoadmap, getTest } from "@/lib/data";
 import {
@@ -59,6 +59,7 @@ function Plan({ p }: { p: Profile }) {
   const shortlist = shortlistOf(p);
   const { main, alsoAccepted } = testsToPrepare(p);
   const warnings = groupWarnings(p);
+  const mismatch = warnings.some((w) => w.kind === "mismatch");
   const scholarships = scholarshipsFor(p);
 
   const toggle = (id: string) => {
@@ -104,9 +105,13 @@ function Plan({ p }: { p: Profile }) {
       </header>
 
       {warnings.length > 0 && (
-        <section aria-labelledby="groups" className="card flex flex-col gap-2 border-warning bg-warning-bg">
-          <h2 id="groups" className="h3 flex items-center gap-2 text-warning">
-            <AlertTriangle size={20} aria-hidden /> Check your group
+        <section
+          aria-labelledby="groups"
+          className={`card flex flex-col gap-2 ${mismatch ? "border-warning bg-warning-bg" : "border-info bg-info-bg"}`}
+        >
+          <h2 id="groups" className={`h3 flex items-center gap-2 ${mismatch ? "text-warning" : "text-info"}`}>
+            {mismatch ? <AlertTriangle size={20} aria-hidden /> : <Info size={20} aria-hidden />}
+            {mismatch ? "Check your group" : "Group requirements for your fields"}
           </h2>
           <p className="text-sm">Information only, not a decision about your eligibility.</p>
           <ul className="flex flex-col gap-2">
@@ -242,7 +247,7 @@ function UniRow({ m, p, starred, onToggle }: { m: UniMatch; p: Profile; starred:
   else if (est?.result.status === "missing-input")
     status = (
       <span className="text-muted">
-        Add {est.result.missing.includes("test") ? `a ${testNames.slice(0, 3).join(", ")} score` : "your marks"} to estimate
+        Add {est.result.missing.includes("test") ? `your ${testNames.slice(0, 3).join(" or ")} score` : "your marks"} to estimate
       </span>
     );
   else status = <span className="text-danger">Check the marks you entered</span>;

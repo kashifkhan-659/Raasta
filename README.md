@@ -43,12 +43,14 @@ While building our dataset we found, for example:
 ## Folder structure
 
 ```
-data/          universities, tests, scholarships, roadmap, careers, resources, boards (+ data/README.md)
-docs/          prd, architecture, design, plan, memory, validation
-src/app/       pages (landing, start, quiz, plan, universities, tests, scholarships, summary, about) and API routes
-src/components UI components
-src/lib/       calculator, matching, data loading, Groq client, live-check, summary
-tests/         fixtures (Python-computed calculator expectations)
+data/                 universities, tests, scholarships, roadmap, careers, resources, boards (+ data/README.md)
+docs/                 prd, architecture, design, plan, memory, validation
+src/app/              pages: / · start · quiz · plan · universities/[id] · tests/[id] · scholarships · summary · about
+src/app/api/          scholarship-check (AI live-check) · summary (AI summary with fallback)
+src/components/       UI (wizard, calculator, timeline, live-check, summary view, badges…)
+src/lib/              pure, tested logic: schemas, data, aggregate, matching, quiz, live-check, summary, groq
+tests/fixtures/       Python-computed calculator expectations
+scripts/test.mjs      vitest wrapper (fixes a Windows drive-letter casing issue)
 ```
 
 ## Run locally
@@ -56,17 +58,38 @@ tests/         fixtures (Python-computed calculator expectations)
 ```bash
 git clone <REPO URL> && cd raasta
 npm install
-cp .env.example .env.local   # add your own GROQ_API_KEY and GROQ_MODEL
+cp .env.example .env.local   # add your own GROQ_API_KEY (GROQ_MODEL optional)
 npm run dev                  # http://localhost:3000
-npm test
+npm test                     # 65 unit tests: calculator fixtures, data integrity, matching, live-check, summary
+npm run typecheck && npm run lint && npm run build
 ```
 
+| Variable | Where | Notes |
+|---|---|---|
+| `GROQ_API_KEY` | server only | Never prefixed with `NEXT_PUBLIC_`; never committed |
+| `GROQ_MODEL` | server only | Optional; defaults to `openai/gpt-oss-120b`. Pick a Production model on console.groq.com |
+| `NEXT_PUBLIC_REPO_URL` | public | Enables the "Report a mistake" link (GitHub issues) |
+
 Without a Groq key the app still works: live-check shows "couldn't verify" and the summary uses the standard template.
+
+## How it's tested
+
+- **Calculator:** every vector in `tests/fixtures/aggregate-vectors.json` (e.g. NUST 950/1100, 480/550, NET 140/200 → **74.23%**; 80% target needs **77.70%** in NET), plus validation, HSSC Part-I/full warnings and the reverse calculation.
+- **Data integrity:** computable formulas have known weights summing to 100; low confidence is never computable; all ids resolve; every scholarship has an official source; no `pmdc.org.pk` links.
+- **AI guards:** stubbed fetch/Groq tests prove that evidence not found on the page gives "couldn't verify", past dates give "deadline passed" (decided by our code), timeouts fail safely, and AI summaries with unknown ids or invented numbers are dropped.
+
+## Security
+
+- The Groq key lives only in server env vars. The client bundle is checked for it before each release.
+- The live-check server fetches **only** `checkUrl` values stored in `data/scholarships.json`; it never accepts a URL from the browser (no SSRF).
+- Fetched pages are treated as untrusted: the prompt says so, output is schema-validated, quotes must match the page, and AI text is rendered as plain text.
+- Best-effort rate limits and body-size caps on both API routes. No accounts, no database, no analytics.
 
 ## Demo notes for judges
 
 - No login or test credentials needed.
 - Fastest path: Landing → **Try with a sample student** → My Plan → NUST → calculator → Scholarships → **Check live** → **Generate my summary**.
+- Unconfirmed formulas show a locked calculator with the reason (try GIKI). LUMS and IBA show requirements only, because they publish no formula.
 
 ## How we keep data honest
 
