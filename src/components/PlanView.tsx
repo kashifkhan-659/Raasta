@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AlertTriangle, ChevronRight, ExternalLink, FileText, Info, Link2, Pencil, Star } from "lucide-react";
+import { AlertTriangle, ChevronRight, FileText, Info, Link2, Pencil, Star } from "lucide-react";
 import { fmt } from "@/lib/aggregate";
 import { getBoard, getBoards, getRoadmap, getTest } from "@/lib/data";
 import {
@@ -23,6 +23,7 @@ import { Disclaimer } from "./Disclaimer";
 import { MilestoneTimeline } from "./MilestoneTimeline";
 import { SampleButton } from "./SampleButton";
 import { SourceLine, domainOf } from "./SourceLine";
+import { EmptyState, ExternalLink, UniBadge } from "./Visuals";
 import { useProfile } from "./useProfile";
 
 const SECTIONS = [
@@ -49,7 +50,7 @@ export function PlanView() {
         <h1 className="h2">Tell us where you are to see your plan</h1>
         <p className="text-muted">Four short steps. No signup; your answers stay in your browser.</p>
         <div className="flex flex-wrap gap-3">
-          <Link href="/start" className="btn-primary">
+          <Link href="/start" className="btn-primary btn-shine">
             Start
           </Link>
           <SampleButton />
@@ -92,7 +93,7 @@ function Plan({ p }: { p: Profile }) {
   const others = matches.filter((m) => !shortlist.includes(m.university.id));
 
   return (
-    <div className="flex flex-col gap-8 pb-24">
+    <div className="flex flex-col gap-10 pb-24 md:pb-0">
       <header className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="h1">Your plan</h1>
@@ -149,11 +150,11 @@ function Plan({ p }: { p: Profile }) {
         </section>
       )}
 
-      <section id="roadmap" aria-labelledby="roadmap-h" className="flex scroll-mt-20 flex-col gap-4">
+      <section id="roadmap" aria-labelledby="roadmap-h" className="reveal flex scroll-mt-20 flex-col gap-4">
         <h2 id="roadmap-h" className="h2">
           Roadmap
         </h2>
-        <MilestoneTimeline groups={milestonesFor(p)} oa={oaLevelMilestones(p)} />
+        <MilestoneTimeline groups={milestonesFor(p)} oa={oaLevelMilestones(p)} cambridge={p.system === "cambridge"} />
       </section>
 
       <section id="universities" aria-labelledby="uni-h" className="flex scroll-mt-20 flex-col gap-4">
@@ -167,6 +168,11 @@ function Plan({ p }: { p: Profile }) {
           <p role="alert" className="text-danger">
             {msg}
           </p>
+        )}
+        {shortlist.length === 0 && (
+          <EmptyState kind="shortlist" title="No universities starred yet">
+            <p>Tap the star next to a university below. Your tests and summary follow your shortlist.</p>
+          </EmptyState>
         )}
         <ul className="flex flex-col gap-3">
           {[...starred, ...others].map((m) => (
@@ -185,7 +191,7 @@ function Plan({ p }: { p: Profile }) {
           <ul className="grid gap-3 sm:grid-cols-2">
             {main.map((g) => (
               <li key={g.test.id}>
-                <Link href={`/tests/${g.test.id}`} className="card flex h-full items-center justify-between gap-2 hover:border-primary">
+                <Link href={`/tests/${g.test.id}`} className="card hover-lift flex h-full items-center justify-between gap-2">
                   <span>
                     <span className="block font-bold">{g.test.name}</span>
                     <span className="text-sm text-muted">Main test for {g.universities.map((u) => u.name).join(", ")}</span>
@@ -217,7 +223,9 @@ function Plan({ p }: { p: Profile }) {
           Scholarships that fit you
         </h2>
         {scholarships.length === 0 ? (
-          <p className="text-muted">No scholarships in our list match your stage and domicile yet.</p>
+          <EmptyState kind="scholarships" title="No matching scholarships yet">
+            <p>None in our list match your stage and domicile. Browse all of them to plan ahead.</p>
+          </EmptyState>
         ) : (
           <ul className="flex flex-col gap-2">
             {scholarships.map(({ scholarship: s, timing, notes }) => (
@@ -243,8 +251,8 @@ function Plan({ p }: { p: Profile }) {
 
       <Disclaimer />
 
-      <div className="no-print fixed inset-x-0 bottom-0 z-10 border-t border-line bg-bg/95 p-3 backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:p-0">
-        <Link href="/summary" className="btn-primary w-full text-lg sm:w-auto">
+      <div className="no-print fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-bg/95 p-3 backdrop-blur md:static md:border-0 md:bg-transparent md:p-0">
+        <Link href="/summary" className="btn-primary btn-shine btn-shine w-full text-lg md:w-auto">
           <FileText size={20} aria-hidden /> Generate my summary
         </Link>
       </div>
@@ -277,7 +285,7 @@ function UniRow({ m, p, starred, onToggle }: { m: UniMatch; p: Profile; starred:
   else status = <span className="text-danger">Check the marks you entered</span>;
 
   return (
-    <li className="card flex items-start gap-3">
+    <li className={`card flex items-start gap-3 ${starred ? "border-primary/40 bg-primary-soft/40" : ""}`}>
       <button
         type="button"
         onClick={onToggle}
@@ -287,6 +295,7 @@ function UniRow({ m, p, starred, onToggle }: { m: UniMatch; p: Profile; starred:
       >
         <Star size={22} className={starred ? "fill-accent text-warning" : "text-muted"} aria-hidden />
       </button>
+      <UniBadge id={u.id} name={u.name} size={40} />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <Link href={`/universities/${u.id}#calculator`} className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <span className="min-w-0">
@@ -305,9 +314,9 @@ function UniRow({ m, p, starred, onToggle }: { m: UniMatch; p: Profile; starred:
         </span>
         </Link>
         {(!f || !f.computable) && (
-          <a href={u.admissionsUrl} className="link flex items-center gap-1 self-start text-sm" target="_blank" rel="noopener noreferrer">
-            <ExternalLink size={14} aria-hidden /> Check the official site: {domainOf(u.admissionsUrl)}
-          </a>
+          <ExternalLink href={u.admissionsUrl} className="text-sm">
+            Verify on the official site: {domainOf(u.admissionsUrl)}
+          </ExternalLink>
         )}
       </div>
     </li>

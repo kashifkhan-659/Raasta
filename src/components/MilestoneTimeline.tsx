@@ -3,6 +3,7 @@ import type { StageGroup } from "@/lib/matching";
 import type { getRoadmap } from "@/lib/data";
 import { ConfidenceBadge } from "./ConfidenceBadge";
 import { SourceLine } from "./SourceLine";
+import { StageIcon } from "./Visuals";
 
 type OaItem = ReturnType<typeof getRoadmap>["oaLevelMilestones"][number];
 
@@ -19,20 +20,19 @@ function Kind({ kind }: { kind: string }) {
   );
 }
 
-export function MilestoneTimeline({ groups, oa }: { groups: StageGroup[]; oa: OaItem[] }) {
+export function MilestoneTimeline({ groups, oa, cambridge = false }: { groups: StageGroup[]; oa: OaItem[]; cambridge?: boolean }) {
   return (
     <ol className="flex flex-col">
       {groups.map((g) => (
-        <li key={g.stage} className="relative border-l-2 border-dashed border-line-strong pb-6 pl-6 last:border-transparent">
-          <span
-            aria-hidden
-            className={`absolute top-1 -left-[9px] size-4 rounded-full border-2 ${g.current ? "border-primary bg-accent" : "border-line-strong bg-surface"}`}
-          />
+        <li key={g.stage} className={`relative ml-5 border-l-[3px] border-dashed pb-8 pl-7 last:border-transparent sm:pl-9 ${g.current ? "border-primary" : "border-line-strong"}`}>
+          <span aria-hidden className={`absolute -top-1 -left-[21px] rounded-full bg-bg ${g.current ? "ring-4 ring-accent" : ""}`}>
+            <StageIcon stage={g.stage} cambridge={cambridge} size={40} />
+          </span>
           <details open={g.current} className="group">
             <summary className="cursor-pointer list-none">
               <h3 className="inline text-lg font-bold">
                 {g.label}
-                {g.current && <span className="ml-2 text-sm font-medium text-primary">(now)</span>}
+                {g.current && <span className="ml-2 rounded-full bg-accent px-2.5 py-0.5 align-middle text-xs font-bold text-ink">You are here</span>}
               </h3>
               <span className="ml-2 text-sm text-muted group-open:hidden">
                 {g.items.length} item{g.items.length === 1 ? "" : "s"}, tap to open
@@ -81,8 +81,10 @@ export function MilestoneTimeline({ groups, oa }: { groups: StageGroup[]; oa: Oa
         </li>
       ))}
       {oa.length > 0 && (
-        <li className="relative pl-6">
-          <span aria-hidden className="absolute top-1 -left-[9px] size-4 rounded-full border-2 border-info bg-info-bg" />
+        <li className="relative ml-5 pl-7 sm:pl-9">
+          <span aria-hidden className="absolute -top-1 -left-[20px] rounded-full bg-bg">
+            <StageIcon stage="entry-test" size={40} />
+          </span>
           <h3 className="text-lg font-bold">For O/A-level students</h3>
           <ul className="mt-3 flex flex-col gap-3">
             {oa.map((m) => (

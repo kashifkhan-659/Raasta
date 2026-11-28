@@ -9,6 +9,8 @@ import type { FieldId, University } from "@/lib/schemas";
 import { ConfidenceBadge } from "./ConfidenceBadge";
 import { domainOf } from "./SourceLine";
 import { useProfile } from "./useProfile";
+import { UniBadge } from "./Visuals";
+import { uniTint } from "@/lib/theme";
 
 export function UniversityBrowser() {
   const profile = useProfile();
@@ -24,7 +26,7 @@ export function UniversityBrowser() {
           {[{ id: "all" as const, name: "All" }, ...fields].map((f) => (
             <label key={f.id} className="cursor-pointer">
               <input type="radio" name="field" className="peer sr-only" checked={field === f.id} onChange={() => setField(f.id)} />
-              <span className="chip min-h-11 px-4 peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">
+              <span className="chip min-h-11 px-4 transition-colors hover:border-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">
                 {f.name}
               </span>
             </label>
@@ -56,15 +58,19 @@ function bestEstimate(u: University, p: NonNullable<ReturnType<typeof useProfile
 export function UniversityCard({ u, estimate }: { u: University; estimate?: { value: number; label: string } | null }) {
   const testIds = [...new Set([...u.formulas.flatMap((f) => f.testIds), ...(u.testIds ?? [])])];
   return (
-    <Link href={`/universities/${u.id}`} className="card flex h-full flex-col gap-3 transition-colors hover:border-primary">
-      <div className="flex items-start justify-between gap-2">
-        <div>
+    <Link href={`/universities/${u.id}`} className="card hover-lift relative flex h-full flex-col gap-3 overflow-hidden pt-5">
+      <span aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ backgroundColor: uniTint(u.id).ink }} />
+      <div className="flex items-start gap-3">
+        <UniBadge id={u.id} name={u.name} size={56} />
+        <div className="min-w-0 flex-1">
           <h2 className="text-lg font-bold">{u.name}</h2>
           <p className="text-sm text-muted">
             {u.city} · {u.sector}
           </p>
+          <span className="mt-1 inline-block">
+            <ConfidenceBadge level={u.confidence} link={false} />
+          </span>
         </div>
-        <ConfidenceBadge level={u.confidence} link={false} />
       </div>
       <p className="flex flex-wrap gap-1.5" aria-label="Tests">
         {testIds.slice(0, 5).map((t) => (
@@ -76,7 +82,7 @@ export function UniversityCard({ u, estimate }: { u: University; estimate?: { va
       <p className="mt-auto flex items-center justify-between text-sm">
         {estimate ? (
           <span>
-            Your estimate <strong className="tabular">{fmt(estimate.value)}%</strong>
+            Your estimated aggregate <strong className="rounded-full bg-accent/30 px-2 py-0.5 text-base tabular">{fmt(estimate.value)}%</strong>
           </span>
         ) : u.noFormula ? (
           <span className="text-muted">No published formula · see {domainOf(u.admissionsUrl)}</span>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { ConfidenceBadge } from "@/components/ConfidenceBadge";
+import { StageIcon } from "@/components/Visuals";
 import { getTests, getUniversity } from "@/lib/data";
 import { testFormatFacts } from "@/lib/summary";
 
@@ -17,9 +18,12 @@ export default function TestsPage() {
       <ul className="grid gap-4 md:grid-cols-2">
         {getTests().map((t) => (
           <li key={t.id}>
-            <Link href={`/tests/${t.id}`} className="card flex h-full flex-col gap-2 transition-colors hover:border-primary">
+            <Link href={`/tests/${t.id}`} className="card hover-lift flex h-full flex-col gap-2">
               <div className="flex items-start justify-between gap-2">
-                <h2 className="text-lg font-bold">{t.name}</h2>
+                <h2 className="flex items-center gap-3 text-lg font-bold">
+                  <StageIcon stage="entry-test" size={36} />
+                  {t.name}
+                </h2>
                 <ConfidenceBadge level={t.confidence} link={false} />
               </div>
               <p className="text-sm text-muted">By {t.conductedBy}</p>

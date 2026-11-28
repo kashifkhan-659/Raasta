@@ -5,8 +5,11 @@ import { computeAggregate, fmt, requiredTestPct, type AggInput } from "@/lib/agg
 import { getTest, getUniversity } from "@/lib/data";
 import { loadProfile } from "@/lib/profile";
 import { MarksInput, PercentileInput, toMarks, type MarksDraft } from "./MarksInput";
+import { EmptyState, ExternalLink } from "./Visuals";
 
 const LABEL = { ssc: "Matric", hssc: "HSSC", test: "Test" } as const;
+// Same colours as FormulaBar so the result reads against the formula.
+const SEG_CLS = { ssc: "bg-accent", hssc: "bg-info", test: "bg-primary" } as const;
 const EMPTY: MarksDraft = { obtained: "", total: "" };
 
 export function AggregateCalculator({ universityId }: { universityId: string }) {
@@ -91,9 +94,7 @@ export function AggregateCalculator({ universityId }: { universityId: string }) 
             <p className="font-bold">Calculator off for this programme</p>
             <p>We couldn&apos;t confirm the full formula, so we don&apos;t calculate it. A wrong aggregate would set a wrong test target.</p>
             {f.notes && <p className="text-sm">{f.notes}</p>}
-            <a href={u.admissionsUrl} className="link self-start" target="_blank" rel="noopener noreferrer">
-              Check the official admissions page
-            </a>
+            <ExternalLink href={u.admissionsUrl}>Check the official admissions page</ExternalLink>
           </div>
         </div>
       </div>
@@ -161,12 +162,26 @@ export function AggregateCalculator({ universityId }: { universityId: string }) 
         </div>
       )}
 
-      <section aria-live="polite" className="rounded-card border-2 border-primary bg-primary-soft p-4">
+      <section aria-live="polite" className="rounded-card border-2 border-primary bg-primary-soft p-4 sm:p-6">
         {r.status === "ok" ? (
-          <div className="flex flex-col gap-3">
-            <p className="text-lg">
-              Estimated aggregate <strong className="text-3xl tabular">{fmt(r.aggregate)}%</strong>
+          <div className="flex flex-col gap-4">
+            <p className="flex flex-col">
+              <span className="text-sm font-medium text-muted">Estimated aggregate</span>
+              <strong className="text-5xl leading-tight font-bold tracking-tight text-primary tabular sm:text-6xl">{fmt(r.aggregate)}%</strong>
             </p>
+            {/* What each part adds, out of 100. The table below has the same numbers as text. */}
+            <div aria-hidden className="flex h-4 w-full overflow-hidden rounded-full bg-surface ring-1 ring-line">
+              {r.parts.map((p) => (
+                <span key={p.component} className={SEG_CLS[p.component]} style={{ width: `${p.contribution}%` }} title={`${LABEL[p.component]} adds ${fmt(p.contribution)}`} />
+              ))}
+            </div>
+            <ul aria-hidden className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+              {r.parts.map((p) => (
+                <li key={p.component} className="flex items-center gap-1.5">
+                  <span className={`size-3 rounded-full ${SEG_CLS[p.component]}`} /> {LABEL[p.component]} +{fmt(p.contribution)}
+                </li>
+              ))}
+            </ul>
             <table className="w-full text-left text-sm tabular">
               <caption className="sr-only">How your estimated aggregate is made</caption>
               <thead>
@@ -190,7 +205,9 @@ export function AggregateCalculator({ universityId }: { universityId: string }) 
             </table>
           </div>
         ) : r.status === "missing-input" ? (
-          <p>Enter your {r.missing.map((m) => LABEL[m]).join(", ")} marks to see your estimated aggregate.</p>
+          <EmptyState kind="calculator" title="Your estimated aggregate shows here">
+            <p>Enter your {r.missing.map((m) => LABEL[m]).join(", ")} marks above.</p>
+          </EmptyState>
         ) : r.status === "invalid" ? (
           <p className="text-danger">{r.errors.join(" ")}</p>
         ) : null}
@@ -203,19 +220,33 @@ export function AggregateCalculator({ universityId }: { universityId: string }) 
       </section>
 
       {used.includes("test") && (
-        <section className="flex flex-col gap-3 rounded-card border border-line p-4">
+        <section className="card flex flex-col gap-3">
           <h3 className="font-bold">What test score do I need?</h3>
-          <label className="flex max-w-56 flex-col gap-1">
-            <span className="text-sm font-medium">Target aggregate (%)</span>
-            <input className="input tabular" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value.trim())} />
-          </label>
+          <div className="flex flex-wrap items-end gap-4">
+            <label className="flex w-28 flex-col gap-1">
+              <span className="text-sm font-medium">Target (%)</span>
+              <input className="input tabular" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value.trim())} />
+            </label>
+            <label className="flex min-w-48 flex-1 flex-col gap-1">
+              <span className="text-sm font-medium">Slide to try targets</span>
+              <input
+                type="range"
+                min={50}
+                max={100}
+                step={0.5}
+                value={Number.isFinite(tNum) ? Math.min(100, Math.max(50, tNum)) : 80}
+                onChange={(e) => setTarget(e.target.value)}
+                className="h-11 w-full accent-[var(--primary)]"
+              />
+            </label>
+          </div>
           <p aria-live="polite">
             {req.status === "ok" ? (
               req.anyScore ? (
                 <>Your Matric and HSSC marks already reach {fmt(tNum)}%. Any passing test score reaches this target (check the test&apos;s pass mark).</>
               ) : req.reachable ? (
                 <>
-                  You need <strong className="tabular">{fmt(req.requiredPct)}%</strong> in {testName}
+                  You need <strong className="rounded-ctl bg-accent/35 px-1.5 text-2xl tabular">{fmt(req.requiredPct)}%</strong> in {testName}
                   {Number.isFinite(testTotal) && testTotal > 0 && (
                     <span className="tabular">
                       {" "}

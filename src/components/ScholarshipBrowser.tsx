@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { ExternalLink } from "lucide-react";
 import { getBoards, getCareers, getRoadmap, getScholarships, getUniversity } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { scholarshipsFor } from "@/lib/matching";
@@ -9,6 +8,7 @@ import { ConfidenceBadge } from "./ConfidenceBadge";
 import { LiveCheck } from "./LiveCheck";
 import { SourceList } from "./SourceLine";
 import { useProfile } from "./useProfile";
+import { EmptyState, ExternalLink, UniBadge } from "./Visuals";
 
 export function ScholarshipBrowser() {
   const profile = useProfile();
@@ -73,6 +73,11 @@ export function ScholarshipBrowser() {
       <p className="text-sm text-muted" aria-live="polite">
         {list.length} of {all.length} shown
       </p>
+      {list.length === 0 && (
+        <EmptyState kind="scholarships" title="Nothing matches these filters">
+          <p>Try &ldquo;Any stage&rdquo; or another domicile.</p>
+        </EmptyState>
+      )}
       <ul className="flex flex-col gap-4">
         {list.map(({ s, later, notes }) => (
           <li key={s.id} id={s.id} className="scroll-mt-20">
@@ -90,12 +95,15 @@ function ScholarshipCard({ s, later, notes }: { s: Scholarship; later?: boolean;
   return (
     <article className="card flex flex-col gap-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
+        <div className="flex items-start gap-3">
+          {uni && <UniBadge id={uni.id} name={uni.name} size={44} />}
+          <div>
           <h2 className="text-lg font-bold">{s.name}</h2>
           <p className="text-sm text-muted">
             {s.provider}
             {uni && ` · for ${uni.name} students`}
           </p>
+          </div>
         </div>
         <ConfidenceBadge level={s.confidence} link={false} />
       </div>
@@ -137,9 +145,7 @@ function ScholarshipCard({ s, later, notes }: { s: Scholarship; later?: boolean;
         </p>
       )}
       {s.applyUrl ? (
-        <a href={s.applyUrl} className="link flex items-center gap-1.5 self-start" target="_blank" rel="noopener noreferrer">
-          <ExternalLink size={16} aria-hidden /> Official page
-        </a>
+        <ExternalLink href={s.applyUrl}>Official page</ExternalLink>
       ) : (
         <p className="text-sm text-muted">Official page not confirmed yet. Ask your institution.</p>
       )}

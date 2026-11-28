@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { ChoiceCard } from "./ChoiceCard";
 import { MarksInput, PercentileInput, marksError, toMarks, type MarksDraft } from "./MarksInput";
 import { Stepper } from "./Stepper";
+import { FieldIcon, StageIcon } from "./Visuals";
 import { getBoards, getCareers, getRoadmap, getTest } from "@/lib/data";
 import { formulasForProfile } from "@/lib/matching";
 import { clearDraft, clearProfile, loadDraft, loadProfile, saveDraft, saveProfile } from "@/lib/profile";
@@ -99,7 +100,13 @@ export function Wizard() {
   useEffect(() => {
     const draft = loadDraft<Draft>();
     const profile = loadProfile();
-    const next = draft ? { ...EMPTY, ...draft } : profile && !profile.isSample ? draftFromProfile(profile) : EMPTY;
+    let next = draft ? { ...EMPTY, ...draft } : profile && !profile.isSample ? draftFromProfile(profile) : EMPTY;
+    // Landing page class picker: /start?stage=hssc-2 pre-fills step 1 and moves on.
+    const picked = getRoadmap().stages.find((st) => st.id === new URLSearchParams(location.search).get("stage"));
+    if (picked) {
+      next = { ...next, stage: picked.id, hsscBasis: picked.id === "completed" ? "full" : "part1", step: Math.max(next.step, 2) };
+      history.replaceState(null, "", location.pathname);
+    }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from localStorage
     setD(next);
     setLoaded(true);
@@ -204,6 +211,7 @@ export function Wizard() {
                 onChange={() => set({ stage: st.id, hsscBasis: st.id === "completed" ? "full" : "part1" })}
                 title={st.label}
                 detail={st.detail}
+                icon={<StageIcon stage={st.id} cambridge={d.system === "cambridge"} size={44} />}
               />
             ))}
           </fieldset>
@@ -283,6 +291,7 @@ export function Wizard() {
                     onChange={() => set({ fields: on ? d.fields.filter((x) => x !== f.id) : [...d.fields, f.id] })}
                     title={f.name}
                     detail={f.summary}
+                    icon={<FieldIcon field={f.id} size={44} />}
                   />
                 );
               })}
@@ -361,7 +370,7 @@ export function Wizard() {
         )}
 
         <div className="flex flex-wrap items-center gap-3">
-          <button type="submit" className="btn-primary min-w-32">
+          <button type="submit" className="btn-primary btn-shine min-w-32">
             {d.step < 4 ? (
               <>
                 Next <ArrowRight size={18} aria-hidden />

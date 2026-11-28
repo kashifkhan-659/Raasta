@@ -7,6 +7,7 @@ import type { Profile } from "@/lib/schemas";
 import { buildFacts, standardSummary, type Facts, type Summary } from "@/lib/summary";
 import { DISCLAIMER, Disclaimer } from "./Disclaimer";
 import { SampleButton } from "./SampleButton";
+import { ExternalLink, UniBadge } from "./Visuals";
 import { useProfile } from "./useProfile";
 
 type State = { kind: "loading" } | { kind: "done"; source: "ai" | "standard"; summary: Summary; facts: Facts };
@@ -20,7 +21,7 @@ export function SummaryPage() {
         <h1 className="h2">No plan yet</h1>
         <p className="text-muted">Answer four short questions first, then come back for your summary.</p>
         <div className="flex flex-wrap gap-3">
-          <Link href="/start" className="btn-primary">
+          <Link href="/start" className="btn-primary btn-shine">
             Start
           </Link>
           <SampleButton />
@@ -99,7 +100,7 @@ function SummaryLoader({ p }: { p: Profile }) {
         <h1 className="h1">{sm.headline}</h1>
         {p.isSample && <p className="text-sm text-warning">Sample student with made-up marks.</p>}
         <div className="no-print flex flex-wrap gap-2">
-          <button type="button" className="btn-primary" onClick={() => window.print()}>
+          <button type="button" className="btn-primary btn-shine btn-shine" onClick={() => window.print()}>
             <Printer size={18} aria-hidden /> Print / Save as PDF
           </button>
           <button type="button" className="btn-secondary" onClick={copyText}>
@@ -139,9 +140,9 @@ function SummaryLoader({ p }: { p: Profile }) {
                   <span>{t.why}</span>
                   {ft && ft.format.length > 0 && <span className="text-sm text-muted tabular">{ft.format.join(" · ")}</span>}
                   {ft?.officialUrl && (
-                    <a href={ft.officialUrl} className="link text-sm" target="_blank" rel="noopener noreferrer">
+                    <ExternalLink href={ft.officialUrl} className="text-sm">
                       Official page
-                    </a>
+                    </ExternalLink>
                   )}
                 </li>
               );
@@ -159,15 +160,16 @@ function SummaryLoader({ p }: { p: Profile }) {
               const uni = getUniversity(u.universityId);
               return (
                 <li key={u.universityId} className="card flex flex-col gap-1">
-                  <Link href={`/universities/${u.universityId}`} className="link font-bold">
+                  <Link href={`/universities/${u.universityId}`} className="link flex items-center gap-3 font-bold">
+                    <UniBadge id={u.universityId} name={uni?.name ?? u.universityId} size={40} />
                     {uni?.name ?? u.universityId}
                   </Link>
                   <span>{u.note}</span>
                   {fu?.weights && <span className="text-sm text-muted tabular">Formula: {fu.weights}</span>}
                   {uni && (
-                    <a href={uni.admissionsUrl} className="link text-sm" target="_blank" rel="noopener noreferrer">
+                    <ExternalLink href={uni.admissionsUrl} className="text-sm">
                       Official admissions page
-                    </a>
+                    </ExternalLink>
                   )}
                 </li>
               );
@@ -187,9 +189,9 @@ function SummaryLoader({ p }: { p: Profile }) {
                   <span className="font-bold">{sch?.name ?? x.scholarshipId}</span>
                   <span>{x.note}</span>
                   {sch?.applyUrl && (
-                    <a href={sch.applyUrl} className="link text-sm" target="_blank" rel="noopener noreferrer">
+                    <ExternalLink href={sch.applyUrl} className="text-sm">
                       Official page
-                    </a>
+                    </ExternalLink>
                   )}
                 </li>
               );

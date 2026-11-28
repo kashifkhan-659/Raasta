@@ -44,13 +44,15 @@ While building our dataset we found, for example:
 
 ```
 data/                 universities, tests, scholarships, roadmap, careers, resources, boards (+ data/README.md)
-docs/                 prd, architecture, design, plan, memory, validation
+docs/                 prd, architecture, design, ui, plan, memory, validation
 src/app/              pages: / · start · quiz · plan · universities/[id] · tests/[id] · scholarships · summary · about
 src/app/api/          scholarship-check (AI live-check) · summary (AI summary with fallback)
 src/components/       UI (wizard, calculator, timeline, live-check, summary view, badges…)
 src/lib/              pure, tested logic: schemas, data, aggregate, matching, quiz, live-check, summary, groq
 tests/fixtures/       Python-computed calculator expectations
 scripts/test.mjs      vitest wrapper (fixes a Windows drive-letter casing issue)
+scripts/fetch-uni-assets.mjs   run by a human: saves official logos/photos for review (docs/ui.md §6)
+public/assets/        our own SVG illustrations, stage/field icons, monogram badges, patterns, motion.css
 ```
 
 ## Run locally

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
 import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { SourceLine, SourceList, domainOf } from "@/components/SourceLine";
+import { ExternalLink, StageIcon, UniBadge } from "@/components/Visuals";
 import { getResources, getTest, getTests, getUniversity, lastResearched } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 
@@ -39,6 +39,7 @@ export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
           ← All tests
         </Link>
         <div className="flex flex-wrap items-center gap-3">
+          <StageIcon stage="entry-test" size={48} />
           <h1 className="h1">{t.name}</h1>
           <ConfidenceBadge level={t.confidence} />
         </div>
@@ -114,8 +115,9 @@ export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
         <ul className="flex flex-wrap gap-2">
           {t.usedBy.map((u) => (
             <li key={u}>
-              <Link href={`/universities/${u}`} className="chip min-h-11 px-4 hover:border-primary">
-                {getUniversity(u)?.name ?? u} →
+              <Link href={`/universities/${u}`} className="chip hover-lift min-h-12 gap-2 py-1 pr-4 pl-1.5">
+                <UniBadge id={u} name={getUniversity(u)?.name ?? u} size={36} />
+                {getUniversity(u)?.name ?? u}
               </Link>
             </li>
           ))}
@@ -125,16 +127,12 @@ export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
       <section className="card flex flex-col gap-2">
         <h2 className="h3">Official information</h2>
         {t.officialUrl ? (
-          <a href={t.officialUrl} className="link flex items-center gap-1.5" target="_blank" rel="noopener noreferrer">
-            <ExternalLink size={16} aria-hidden /> {domainOf(t.officialUrl)}
-          </a>
+          <ExternalLink href={t.officialUrl}>{domainOf(t.officialUrl)}</ExternalLink>
         ) : (
           <p className="text-sm text-muted">Official page not confirmed yet.</p>
         )}
         {t.noticeUrl && (
-          <a href={t.noticeUrl} className="link flex items-center gap-1.5" target="_blank" rel="noopener noreferrer">
-            <ExternalLink size={16} aria-hidden /> Official notice ({domainOf(t.noticeUrl)})
-          </a>
+          <ExternalLink href={t.noticeUrl}>Official notice ({domainOf(t.noticeUrl)})</ExternalLink>
         )}
       </section>
 
@@ -144,9 +142,7 @@ export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
           <ul className="flex flex-col gap-2">
             {resources.map((r) => (
               <li key={r.id} className="card flex flex-col gap-1">
-                <a href={r.url} className="link font-medium" target="_blank" rel="noopener noreferrer">
-                  {r.title}
-                </a>
+                <ExternalLink href={r.url}>{r.title}</ExternalLink>
                 <span className="text-sm text-muted">{r.provider}</span>
                 {r.note && <span className="text-sm">{r.note}</span>}
                 {r.sources[0] && <SourceLine source={r.sources[0]} />}

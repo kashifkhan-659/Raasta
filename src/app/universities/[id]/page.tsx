@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { AggregateCalculator } from "@/components/AggregateCalculator";
 import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { FormulaBar } from "@/components/FormulaBar";
 import { SourceList, domainOf } from "@/components/SourceLine";
+import { ExternalLink, UniBadge, UniHero } from "@/components/Visuals";
 import { getScholarships, getTest, getUniversities, getUniversity } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 
@@ -32,21 +33,31 @@ export default async function UniversityPage({ params }: PageProps<"/universitie
 
   return (
     <article className="flex max-w-[720px] flex-col gap-8">
-      <header className="flex flex-col gap-2">
-        <Link href="/universities" className="link text-sm">
+      <header className="flex flex-col gap-3">
+        <Link href="/universities" className="link self-start text-sm">
           ← All universities
         </Link>
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="h1">{u.name}</h1>
-          <ConfidenceBadge level={u.confidence} />
-        </div>
-        <p className="text-muted">
-          {u.fullName} · {u.city} · {u.sector}
-        </p>
+        <UniHero id={u.id}>
+          <div className="flex items-center gap-4">
+            <span className="hidden sm:block">
+              <UniBadge id={u.id} name={u.name} size={96} />
+            </span>
+            <span className="sm:hidden">
+              <UniBadge id={u.id} name={u.name} size={64} />
+            </span>
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <h1 className="h1">{u.name}</h1>
+              <span>
+                <ConfidenceBadge level={u.confidence} />
+              </span>
+            </div>
+          </div>
+          <p className="text-muted">
+            {u.fullName} · {u.city} · {u.sector}
+          </p>
+        </UniHero>
         <p className="text-sm text-muted">{u.verifyNote}</p>
-        <a href={u.admissionsUrl} className="link flex items-center gap-1.5 self-start" target="_blank" rel="noopener noreferrer">
-          <ExternalLink size={16} aria-hidden /> Official site: {domainOf(u.admissionsUrl)}
-        </a>
+        <ExternalLink href={u.admissionsUrl}>Official site: {domainOf(u.admissionsUrl)}</ExternalLink>
       </header>
 
       {u.noFormula && u.admissionNote && (
@@ -97,7 +108,7 @@ export default async function UniversityPage({ params }: PageProps<"/universitie
             const test = getTest(t);
             return (
               <li key={t}>
-                <Link href={`/tests/${t}`} className="chip min-h-11 px-4 hover:border-primary">
+                <Link href={`/tests/${t}`} className="chip hover-lift min-h-11 px-4">
                   {test?.name ?? t} →
                 </Link>
               </li>
@@ -132,14 +143,8 @@ export default async function UniversityPage({ params }: PageProps<"/universitie
 
       <section className="card flex flex-col gap-2">
         <h2 className="h3">Official links and contact</h2>
-        <a href={u.admissionsUrl} className="link flex items-center gap-1.5" target="_blank" rel="noopener noreferrer">
-          <ExternalLink size={16} aria-hidden /> Admissions: {domainOf(u.admissionsUrl)}
-        </a>
-        {u.applyUrl && (
-          <a href={u.applyUrl} className="link flex items-center gap-1.5" target="_blank" rel="noopener noreferrer">
-            <ExternalLink size={16} aria-hidden /> Apply: {domainOf(u.applyUrl)}
-          </a>
-        )}
+        <ExternalLink href={u.admissionsUrl}>Admissions: {domainOf(u.admissionsUrl)}</ExternalLink>
+        {u.applyUrl && <ExternalLink href={u.applyUrl}>Apply: {domainOf(u.applyUrl)}</ExternalLink>}
         {u.contact ? (
           <div className="flex flex-col gap-1">
             {u.contact.phone && (
