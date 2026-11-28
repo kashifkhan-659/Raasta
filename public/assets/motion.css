@@ -1,0 +1,72 @@
+/* Raasta motion kit. Import once in globals.css. Pure CSS, no libraries.
+   The "grow on hover" effect is called a hover scale / lift micro-interaction. */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-rest: 0 1px 2px rgb(22 32 42 / 0.06);
+  --shadow-lift: 0 12px 28px rgb(14 94 85 / 0.18);
+}
+
+/* Cards: lift + slight grow on hover, press on click */
+.hover-lift {
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out),
+    border-color 220ms var(--ease-out), background-color 220ms var(--ease-out);
+  box-shadow: var(--shadow-rest);
+  will-change: transform;
+}
+.hover-lift:hover,
+.hover-lift:focus-visible {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: var(--shadow-lift);
+  border-color: #0e5e55;
+  background-color: #e3f1ee;
+}
+.hover-lift:active { transform: translateY(-1px) scale(0.99); }
+
+/* External links (YouTube, official sites): grow, colour wash, arrow nudge */
+.link-grow {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: transform 180ms var(--ease-out), color 180ms, background-color 180ms;
+  border-radius: 12px; padding: 0.5rem 0.75rem;
+}
+.link-grow:hover, .link-grow:focus-visible {
+  transform: scale(1.08);
+  color: #0e5e55;
+  background-color: #e3f1ee;
+}
+.link-grow .arrow { transition: transform 180ms var(--ease-out); }
+.link-grow:hover .arrow, .link-grow:focus-visible .arrow { transform: translate(3px, -3px); }
+
+/* Primary button: shine sweep */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform 600ms var(--ease-out);
+}
+.btn-shine:hover::after { transform: translateX(120%); }
+
+/* University badge: tilt + grow */
+.badge-pop { transition: transform 240ms var(--ease-out); }
+.badge-pop:hover { transform: scale(1.12) rotate(-3deg); }
+
+/* Roadmap path draws itself on load */
+.draw-path path { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw 1.6s var(--ease-out) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Page sections fade up one after another */
+.reveal { opacity: 0; transform: translateY(12px); animation: reveal 520ms var(--ease-out) forwards; }
+.reveal:nth-child(2) { animation-delay: 70ms; } .reveal:nth-child(3) { animation-delay: 140ms; }
+.reveal:nth-child(4) { animation-delay: 210ms; } .reveal:nth-child(5) { animation-delay: 280ms; }
+@keyframes reveal { to { opacity: 1; transform: none; } }
+
+/* Keyboard focus is always visible */
+:focus-visible { outline: 3px solid #1e5aa8; outline-offset: 3px; }
+
+/* Respect users who turn motion off, and touch screens with no hover */
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift, .link-grow, .badge-pop, .btn-shine::after { transition: none; }
+  .hover-lift:hover, .link-grow:hover, .badge-pop:hover { transform: none; }
+  .draw-path path, .reveal { animation: none; opacity: 1; transform: none; stroke-dashoffset: 0; }
+}
+@media (hover: none) { .hover-lift:hover { transform: none; box-shadow: var(--shadow-rest); } }

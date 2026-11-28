@@ -8,8 +8,9 @@ Raasta is a mobile-first web app that guides Pakistani students from Matric/O-le
 2. `docs/prd.md`: what to build, P0/P1/P2, non-goals, AI rules.
 3. `docs/architecture.md`: stack, folders, types, calculator spec, API specs, security, tests.
 4. `docs/design.md`: tokens, components, screens, copy, accessibility.
-5. `docs/plan.md`: phases, acceptance checks, commit messages, cut list.
-6. `data/README.md`: data dictionary and how to verify facts.
+5. `docs/ui.md`: look and feel, original asset pack in `public/assets/`, hover/motion rules, the UI prompt for Phase 1.
+6. `docs/plan.md`: phases, acceptance checks, commit messages, cut list.
+7. `data/README.md`: data dictionary and how to verify facts.
 
 ## Commands
 
@@ -32,7 +33,7 @@ npm run build      # must pass before every push
 7. **Hackathon rules:** small, frequent commits pushed every 1–3 hours (no single dump); no pre-made full website templates; public repo; README kept current.
 8. **Scope:** build P0 first. Check the cut list in `docs/plan.md` before adding anything. No accounts, no database, no "chance of admission", no academies.
 9. **Copy:** "estimated aggregate", never "your merit" or "your chance". Show the disclaimer on the plan and summary.
-10. **No university logos or photos of people.**
+10. **Images:** never download or copy images, icons or layouts from other websites yourself, and no photos of people. Allowed: `public/assets/` (original), `lucide-react`, and official university logos/campus photos the human placed in `public/assets/universities-official/` (see `docs/ui.md` §6). Fall back to the monogram badge if a file is missing.
 
 ## Code conventions
 

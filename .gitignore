@@ -42,3 +42,6 @@ next-env.d.ts
 
 # env: allow example
 !.env.example
+
+# local archives
+*.zip

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Something went wrong">
+<ellipse cx="120" cy="160" rx="82" ry="10" fill="#0E5E55" opacity="0.08"/>
+<path d="M40 130 C80 90 100 150 140 110 S200 80 210 70" fill="none" stroke="#0E5E55" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 14"/>
+<circle cx="120" cy="96" r="30" fill="#FBFAF7" stroke="#16202A" stroke-width="3"/>
+<path d="M120 80 V100" stroke="#16202A" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="112" r="3.5" fill="#16202A"/></svg>

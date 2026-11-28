@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="No scholarships found">
+<ellipse cx="120" cy="160" rx="82" ry="10" fill="#0E5E55" opacity="0.08"/>
+<circle cx="120" cy="82" r="42" fill="#E3F1EE" stroke="#16202A" stroke-width="3"/>
+<path d="M104 82 L116 94 L138 70" fill="none" stroke="#0E5E55" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104 124 L96 148 L120 138 L144 148 L136 124" fill="#F2B544" stroke="#16202A" stroke-width="3" stroke-linejoin="round"/></svg>

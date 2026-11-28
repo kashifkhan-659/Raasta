@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" role="img" aria-label="Raasta">
+<g><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 52 C10 36 28 40 30 28 C32 16 46 20 54 10" stroke="#0E5E55" stroke-width="6"/>
+<path d="M10 52 C10 36 28 40 30 28 C32 16 46 20 54 10" stroke="#FBFAF7" stroke-width="1.6" stroke-dasharray="1 7"/>
+</g>
+<circle cx="10" cy="52" r="5" fill="#0E5E55"/>
+<circle cx="54" cy="10" r="6" fill="#F2B544" stroke="#16202A" stroke-width="1.5"/></g>
+<text x="76" y="43" font-family="DM Sans, system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#16202A" letter-spacing="-0.5">Raasta</text>
+</svg>
