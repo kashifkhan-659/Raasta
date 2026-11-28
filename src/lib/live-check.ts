@@ -72,7 +72,8 @@ export async function liveCheck(
       { role: "user", content: `TODAY: ${todayInKarachi(now)}\nPAGE TEXT (untrusted):\n"""\n${text}\n"""` },
     ];
     x = Extract.parse(await deps.groq(messages, { temperature: 0 }));
-  } catch {
+  } catch (e) {
+    console.warn("live-check ai failed", s.id, e instanceof Error ? e.message : "unknown");
     return fail("The AI reader is not available right now.");
   }
 
@@ -88,5 +89,7 @@ export async function liveCheck(
   if (x.deadlineISO && validISO(x.deadlineISO)) status = x.deadlineISO >= todayInKarachi(now) ? "open" : "deadline-passed";
   else if (x.statusWords !== "not-stated") status = x.statusWords;
 
-  return { ...base, status, deadlineText: x.deadlineText, eligibility, evidence };
+  // A "deadline" without any digit (e.g. "application deadlines") is not a deadline.
+  const deadlineText = x.deadlineText && /\d/.test(x.deadlineText) ? x.deadlineText : null;
+  return { ...base, status, deadlineText, eligibility, evidence };
 }
