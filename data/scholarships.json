@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "lastResearched": "2026-11-28",
+    "rules": [
+      "checkUrl must be an official HTML page. The live-check fetches ONLY this URL; never a URL sent by the browser.",
+      "checkUrl = null means live-check is disabled for that item; the UI shows 'Check the official page' instead.",
+      "Amounts and deadlines change every cycle. Do not hardcode amounts in the UI; show them only from 'benefits' with their source.",
+      "Every item needs at least one official source before it is shown."
+    ]
+  },
+  "scholarships": [
+    {
+      "id": "hec-need-based",
+      "name": "HEC Need-Based Scholarship",
+      "provider": "Higher Education Commission (HEC)",
+      "type": "need",
+      "region": "national",
+      "stages": ["completed"],
+      "whoCanApply": [
+        "Financially constrained undergraduate students at HEC-selected public sector universities",
+        "Not for students admitted on self-finance seats"
+      ],
+      "benefits": ["University fee plus a Rs 6,000 monthly stipend for the whole programme (HEC page)"],
+      "howToApply": "Apply through your university's financial aid office after admission. Once selected, you do not re-apply every year.",
+      "applyUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/Eligibility-Criteria.aspx",
+      "checkUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/Eligibility-Criteria.aspx",
+      "confidence": "high",
+      "sources": [
+        { "url": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/Eligibility-Criteria.aspx", "kind": "official" },
+        { "url": "https://hec.gov.pk/english/scholarshipsgrants/NBS/Pages/Freqently-Asked-Question.aspx", "kind": "official" }
+      ],
+      "lastManualCheck": "2026-11-28"
+    },
+    {
+      "id": "benazir-undergraduate",
+      "name": "Benazir (formerly Ehsaas) Undergraduate Scholarship",
+      "provider": "HEC with BISP",
+      "type": "need",
+      "region": "national",
+      "stages": ["completed"],
+      "whoCanApply": ["Need-based support for newly admitted undergraduate students at public universities (details change by round)"],
+      "benefits": [],
+      "howToApply": "Online through HEC's portal when a round is announced.",
+      "applyUrl": "https://ehsaas.hec.gov.pk",
+      "checkUrl": null,
+      "statusNote": "A secondary source says the programme was renamed and a 2026 round was not confirmed. Verify on HEC before showing as open.",
+      "confidence": "medium",
+      "sources": [
+        { "url": "https://www.ilmkidunya.com/undergraduate/scholarships", "kind": "secondary", "note": "renamed to Benazir/BISP; 2026 round not confirmed" },
+        { "url": "https://wum.edu.pk/admissions/scholarships/ehsaas-scholarship-for-undergraduate/", "kind": "official", "note": "a university page pointing to ehsaas.hec.gov.pk" }
+      ],
+      "lastManualCheck": "2026-11-28",
+      "todo": ["Find the current official HEC page for this programme and set checkUrl"]
+    },
+    {
+      "id": "honhaar",
+      "name": "CM Punjab Honhaar Undergraduate Scholarship",
+      "provider": "Government of Punjab / Punjab HEC",
+      "type": "need-and-merit",
+      "region": "punjab",
+      "stages": ["completed"],
+      "whoCanApply": [
+        "Punjab domicile",
+        "Family monthly income below the programme limit (Rs 300,000 on the 2025 official page; Rs 350,000 reported for the late-2026 phase)",
+        "Age limit of 22 reported",
+        "Institution and discipline must be on the participating lists"
+      ],
+      "benefits": ["100% tuition fee coverage (reported by participating universities)"],
+      "howToApply": "Online on the Honhaar portal during an open phase.",
+      "applyUrl": "https://honhaarscholarship.punjabhec.gov.pk",
+      "checkUrl": "https://punjab.gov.pk/node/6433",
+      "statusNote": "The late-2026 phase deadline was reported as 9 Nov 2026.",
+      "confidence": "medium",
+      "sources": [
+        { "url": "https://punjab.gov.pk/node/6433", "kind": "official" },
+        { "url": "https://wum.edu.pk/?p=12532", "kind": "official", "note": "university page: 100% tuition; portal URL" },
+        { "url": "https://propakistani.pk/2026/10/19/punjab-launches-next-phase-of-honhaar-scholarship-program/", "kind": "secondary", "note": "income below Rs 350,000" },
+        { "url": "https://propakistani.pk/2026/10/20/how-to-apply-for-cm-punjab-honhaar-scholarship-2026-online/", "kind": "secondary", "note": "last date 9 Nov 2026" }
+      ],
+      "lastManualCheck": "2026-11-28"
+    },
+    {
+      "id": "peef-undergraduate",
+      "name": "PEEF Undergraduate Scholarship",
+      "provider": "Punjab Educational Endowment Fund (PEEF)",
+      "type": "need-and-merit",
+      "region": "punjab",
+      "stages": ["completed"],
+      "whoCanApply": ["Punjab domicile", "Other criteria (marks, income) are set per cycle: see your institution's notice"],
+      "benefits": [],
+      "howToApply": "Submit through your institution; PEEF does not accept direct applications (per PU's PEEF document).",
+      "applyUrl": null,
+      "checkUrl": null,
+      "confidence": "medium",
+      "sources": [
+        { "url": "https://pu.edu.pk/images/image/Scholarships/PEEF/EligibilityCriteria-2025.docx", "kind": "official", "note": "University of the Punjab document" },
+        { "url": "https://www.ndu.edu.pk/temp/PRSA/PEEF-Scholarship-2025-26.pdf", "kind": "official", "note": "NDU notice 2025-26" }
+      ],
+      "lastManualCheck": "2026-11-28",
+      "todo": ["Find PEEF's official website and set applyUrl / checkUrl"]
+    },
+    {
+      "id": "lums-nop",
+      "name": "LUMS National Outreach Programme (NOP)",
+      "provider": "LUMS",
+      "type": "need-and-merit",
+      "region": "national",
+      "stages": ["matric", "hssc-1"],
+      "whoCanApply": [
+        "At least 80% marks in Matric, or equivalent grades in O-levels",
+        "Demonstrated financial need",
+        "Must attend the NOP Summer Coaching Session to be considered through the NOP stream"
+      ],
+      "benefits": ["Full financial assistance for students admitted through NOP (secondary sources; confirm on the NOP site before showing)"],
+      "howToApply": "Apply to the NOP Summer Coaching Session. No application fee or entrance test is needed to apply for the session. A secondary source says to apply during the first year of Intermediate / A-levels.",
+      "applyUrl": "https://nop.lums.edu.pk/how-to-apply-nop",
+      "checkUrl": "https://nop.lums.edu.pk/how-to-apply-nop",
+      "contact": { "email": "nop@lums.edu.pk", "phone": "+92 42 35608000 Ext 2411, 2419, 8204, 8438", "sourceUrl": "https://nop.lums.edu.pk/sites/default/files/2022-12/NOP%20Poster%202.pdf" },
+      "confidence": "high",
+      "sources": [
+        { "url": "https://nop.lums.edu.pk/how-to-apply-nop", "kind": "official" },
+        { "url": "https://nop.lums.edu.pk/faqs-nop", "kind": "official" },
+        { "url": "https://www.eduvision.edu.pk/scholarships/lums-nop-scholarship-national-outreach-program-scholar-208", "kind": "secondary", "note": "apply in first year of Intermediate; admission with full financial assistance" },
+        { "url": "https://en.wikipedia.org/wiki/National_Outreach_Programme", "kind": "secondary", "note": "describes full financial assistance, hostel and allowances" }
+      ],
+      "lastManualCheck": "2026-11-28"
+    },
+    {
+      "id": "iba-nthp",
+      "name": "IBA National Talent Hunt Program (NTHP)",
+      "provider": "IBA Karachi",
+      "type": "program",
+      "region": "national",
+      "stages": ["hssc-1"],
+      "whoCanApply": [
+        "Financially deserving students with 80% or more in SSC-II, appearing in HSSC-I",
+        "It is an orientation and coaching programme to prepare for IBA admission, not a degree"
+      ],
+      "benefits": ["Academic coaching, aptitude test preparation, counselling and mock exams (official FAQ)"],
+      "howToApply": "See the NTHP FAQ for the current intake.",
+      "applyUrl": "https://nthp.iba.edu.pk/faqs.php",
+      "checkUrl": "https://nthp.iba.edu.pk/faqs.php",
+      "confidence": "high",
+      "sources": [{ "url": "https://nthp.iba.edu.pk/faqs.php", "kind": "official" }],
+      "lastManualCheck": "2026-11-28"
+    },
+    {
+      "id": "giki-financial-assistance",
+      "name": "GIKI Scholarships & Financial Assistance",
+      "provider": "GIKI",
+      "type": "need-and-merit",
+      "region": "university",
+      "universityId": "giki",
+      "stages": ["completed"],
+      "whoCanApply": ["GIKI applicants; details on GIKI's admission site"],
+      "benefits": [],
+      "howToApply": "Scholarship and financial assistance applications are submitted online only, through GIKI's admissions portal.",
+      "applyUrl": "http://admissions.giki.edu.pk/",
+      "checkUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/admission-overview/",
+      "confidence": "medium",
+      "sources": [{ "url": "https://giki.edu.pk/admissions/admissions-undergraduates/admission-overview/", "kind": "official" }],
+      "lastManualCheck": "2026-11-28",
+      "todo": ["Add eligibility and benefits from GIKI's financial aid page"]
+    },
+    {
+      "id": "lums-financial-aid",
+      "name": "LUMS Financial Aid",
+      "provider": "LUMS",
+      "type": "need",
+      "region": "university",
+      "universityId": "lums",
+      "stages": ["hssc-2", "completed"],
+      "whoCanApply": ["LUMS applicants who show financial need (indicated in the admission application)"],
+      "benefits": [],
+      "howToApply": "Indicate your intention to apply for financial aid in the LUMS online admission form.",
+      "applyUrl": "https://lums.edu.pk/node/11689",
+      "checkUrl": "https://lums.edu.pk/node/11689",
+      "confidence": "medium",
+      "sources": [
+        { "url": "https://lums.edu.pk/node/11689", "kind": "official" },
+        { "url": "https://lums.edu.pk/node/895", "kind": "official", "note": "apply for aid through the admission form" }
+      ],
+      "lastManualCheck": "2026-11-28"
+    }
+  ]
+}

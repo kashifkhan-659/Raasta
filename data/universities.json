@@ -1,0 +1,599 @@
+{
+  "meta": {
+    "version": 2,
+    "lastResearched": "2026-11-28",
+    "rules": [
+      "weights are percentages of the final aggregate; known weights in one formula must sum to 100",
+      "a weight of 0 means that component is NOT used (e.g. NED ignores Matric)",
+      "a weight of null means UNKNOWN; any formula with a null weight must have computable=false",
+      "computable=true only when confidence is high or medium AND all weights are known",
+      "confidence: high = read on the university's own page; medium = several secondary sources agree, official page not read directly; low = sources conflict or unclear",
+      "never edit a number without adding the source you read it from and updating lastVerified",
+      "contact fields are filled ONLY from official university pages; null means not collected yet",
+      "testIds order matters: the first id is the main test for that formula; the rest are accepted alternatives"
+    ],
+    "hsscBasisValues": {
+      "part1": "university uses HSSC/FSc Part-I (Class 11) marks",
+      "full": "university uses full HSSC (Part-I + Part-II) marks",
+      "part1-or-full": "whichever is available when the merit list is compiled",
+      "unknown": "not confirmed; ask the student which marks they have and show a note"
+    }
+  },
+  "universities": [
+    {
+      "id": "nust",
+      "name": "NUST",
+      "fullName": "National University of Sciences & Technology",
+      "city": "Islamabad (main campus)",
+      "sector": "public",
+      "fields": ["engineering", "computing", "business", "sciences"],
+      "fieldsNote": "Engineering/computing confirmed by NET stream info; business (SAT-I route) and applied sciences (NET-Applied Sciences stream) from secondary sources. Verify per programme.",
+      "admissionsUrl": "https://ugadmissions.nust.edu.pk",
+      "contact": null,
+      "formulas": [
+        {
+          "id": "nust-net",
+          "label": "All undergraduate programmes (NET basis)",
+          "fields": ["engineering", "computing", "business", "sciences"],
+          "weights": { "ssc": 10, "hssc": 15, "test": 75 },
+          "hsscBasis": "part1-or-full",
+          "testIds": ["net"],
+          "testScoreType": "marks",
+          "defaultTestTotal": 200,
+          "minSSC": 60,
+          "minHSSC": 60,
+          "computable": true,
+          "notes": "Students may apply on FSc Part-I marks. O-level equivalence is used for the Matric slot and A-level for the HSSC slot (secondary sources). SAT/ACT-basis seats use a different route."
+        }
+      ],
+      "confidence": "medium",
+      "verifyNote": "Most sources agree on 75/15/10; at least two secondary pages show a wrong 50/40/10 split. Open NUST's official merit criteria on ugadmissions.nust.edu.pk and upgrade to high.",
+      "sources": [
+        { "url": "https://www.ilmkidunya.com/nust-net-entry-test/merit-criteria", "kind": "secondary" },
+        { "url": "https://www.ilmkidunya.com/edunews/nust-net-2026-series-4-registration-closing-june-8--75-weightage-for-entry-test", "kind": "secondary" },
+        { "url": "https://parhlai.com/blog/nust-net-aggregate-calculator", "kind": "secondary", "note": "claims to quote NUST's Merit Generation Criteria page" },
+        { "url": "https://www.scholarshipsads.com/nust-aggregate-calculator", "kind": "secondary", "note": "HSSC Part-I, HSSC, A Level or DAE 15%" },
+        { "url": "https://www.ilmkidunya.com/undergraduate/eligibility-criteria", "kind": "secondary", "note": "apply on FSc Part-I marks; 60% minimum" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "fast",
+      "name": "FAST-NUCES",
+      "fullName": "National University of Computer & Emerging Sciences",
+      "city": "5 campuses incl. Lahore and Islamabad (list on nu.edu.pk)",
+      "sector": "private",
+      "fields": ["computing", "engineering", "business"],
+      "admissionsUrl": "https://nu.edu.pk/admissions/eligibilitycriteria",
+      "applyUrl": "https://admissions.nu.edu.pk",
+      "contact": null,
+      "formulas": [
+        {
+          "id": "fast-computing",
+          "label": "BS Computing (AI, CS, Cyber Security, Data Science, Software Engineering)",
+          "fields": ["computing"],
+          "weights": { "ssc": 10, "hssc": 40, "test": 50 },
+          "hsscBasis": "part1-or-full",
+          "testIds": ["fast-nu-test", "sat", "nat"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "minSSC": 60,
+          "minHSSC": 50,
+          "computable": true,
+          "notes": "HSSC must include Mathematics. Accepted tests: FAST-NUCES test, SAT, NTS NAT-IE or NAT-ICS (NTS tests run for specific other universities are not accepted)."
+        },
+        {
+          "id": "fast-business",
+          "label": "BBA / BS Business (Accounting & Finance, Business Analytics, FinTech)",
+          "fields": ["business"],
+          "weights": { "ssc": 10, "hssc": 40, "test": 50 },
+          "hsscBasis": "part1-or-full",
+          "testIds": ["fast-nu-test", "sat", "nat"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "minSSC": 60,
+          "minHSSC": 50,
+          "computable": true,
+          "notes": "No HSSC subject requirement. Accepted tests also include NAT-ICOM and NAT-IGS."
+        },
+        {
+          "id": "fast-engineering",
+          "label": "BS Engineering (Civil, Electrical, Computer)",
+          "fields": ["engineering"],
+          "weights": { "ssc": 17, "hssc": 50, "test": 33 },
+          "hsscBasis": "part1-or-full",
+          "testIds": ["fast-nu-test", "sat", "nat"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "minSSC": 60,
+          "minHSSC": 60,
+          "computable": true,
+          "notes": "HSSC must be Pre-Engineering or ICS (with Physics and Mathematics)."
+        }
+      ],
+      "confidence": "high",
+      "verifyNote": "Read directly from FAST's official eligibility page. Re-check each admission cycle.",
+      "sources": [
+        { "url": "https://nu.edu.pk/admissions/eligibilitycriteria", "kind": "official" },
+        { "url": "https://www.nu.edu.pk/Admissions/ProspectusUpload/Admission%20Information.pdf", "kind": "official", "note": "online admission test; apply at admissions.nu.edu.pk" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "giki",
+      "name": "GIKI",
+      "fullName": "Ghulam Ishaq Khan Institute of Engineering Sciences & Technology",
+      "city": "Topi, Swabi (KP)",
+      "sector": "private",
+      "fields": ["engineering", "computing", "business"],
+      "fieldsNote": "Engineering, computing (AI, CS, Cyber Security, Data Science, SE) and Management Sciences listed on the official eligibility page.",
+      "admissionsUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/admission-overview/",
+      "applyUrl": "http://admissions.giki.edu.pk/",
+      "contact": null,
+      "formulas": [
+        {
+          "id": "giki-all",
+          "label": "BS Engineering / Computing / Management Sciences",
+          "fields": ["engineering", "computing", "business"],
+          "weights": { "ssc": null, "hssc": null, "test": 85 },
+          "hsscBasis": "unknown",
+          "testIds": ["giki-test"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "computable": false,
+          "notes": "Admission test = 85% (official). How the remaining 15% is split is unclear: GIKI's own table lists SSC 15%, O-level 15% and last qualification 15% (adds to 130%), and a secondary guide says HSSC Part-I 10% + SSC 5%."
+        }
+      ],
+      "minEligibility": "HSSC routes: 60% or more in Mathematics, Physics and overall (engineering and computing); 60% overall for Management Sciences. A-level: D or above in Mathematics and Physics for engineering/computing.",
+      "confidence": "low",
+      "verifyNote": "Email or call GIKI admissions to confirm the 15% split. Until then show 'Test = 85% of merit' and no aggregate.",
+      "sources": [
+        { "url": "https://giki.edu.pk/admissions/admissions-undergraduates/eligibility-criteria", "kind": "official" },
+        { "url": "https://parhlai.com/blog/giki-admission-2026", "kind": "secondary" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "comsats",
+      "name": "COMSATS",
+      "fullName": "COMSATS University Islamabad",
+      "city": "Islamabad, Lahore, Abbottabad, Wah, Sahiwal, Attock, Vehari",
+      "sector": "public",
+      "fields": ["computing", "engineering", "business"],
+      "admissionsUrl": "http://admissions.comsats.edu.pk",
+      "contact": null,
+      "formulas": [
+        {
+          "id": "comsats-bs",
+          "label": "Most BS programmes",
+          "fields": ["computing", "engineering", "business"],
+          "weights": { "ssc": 10, "hssc": 40, "test": 50 },
+          "hsscBasis": "part1-or-full",
+          "testIds": ["nat"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "computable": true,
+          "notes": "COMSATS uses NTS NAT (NAT-ICS for CS, NAT-IE for engineering per secondary sources). Formulas can differ by campus and programme: 50/50 reported for Sialkot, 20/40/40 for one business programme."
+        }
+      ],
+      "confidence": "medium",
+      "verifyNote": "Secondary sources report the official Abbottabad campus FAQ gives 10/40/50. Confirm per campus on the admissions portal.",
+      "sources": [
+        { "url": "https://www.ilmkidunya.com/undergraduate/eligibility-criteria", "kind": "secondary", "note": "cites official Abbottabad campus FAQ" },
+        { "url": "https://www.eduvision.edu.pk/entry-test/comsats-nts-test-pattern-deadline-weightage-aggregate-merit", "kind": "secondary" },
+        { "url": "https://parhlai.com/blog/comsats-vs-fast", "kind": "secondary" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "uet-lahore",
+      "name": "UET Lahore",
+      "fullName": "University of Engineering & Technology, Lahore",
+      "city": "Lahore",
+      "sector": "public",
+      "fields": ["engineering"],
+      "admissionsUrl": "https://apply.uet.edu.pk",
+      "contact": { "phone": "+92-42-99029216", "email": null, "page": "https://apply.uet.edu.pk/faqs", "sourceUrl": "https://apply.uet.edu.pk/faqs" },
+      "formulas": [
+        {
+          "id": "uet-ecat",
+          "label": "ECAT-based engineering programmes (intermediate stream)",
+          "fields": ["engineering"],
+          "weights": { "ssc": 17, "hssc": 50, "test": 33 },
+          "hsscBasis": "part1",
+          "testIds": ["ecat"],
+          "testScoreType": "marks",
+          "defaultTestTotal": 400,
+          "minAggregate": 50,
+          "computable": true,
+          "notes": "Applicants need at least 50% aggregate to be considered (official FAQ). Non-ECAT programmes and the partially subsidised (A-2) category use different formulas. A-level route: verify."
+        }
+      ],
+      "confidence": "medium",
+      "verifyNote": "17/50/33 matches the Fall 2026 prospectus as quoted by two sources. Other sites show 30/70, 25/45/30 or 10/40/50 (outdated or wrong). Read the merit formula on the UET admission portal.",
+      "sources": [
+        { "url": "https://open-exam-prep.com/study-guides/pk-ecat/ecat-structure-strategy/ecat-format-scoring", "kind": "secondary", "note": "quotes Fall 2026 prospectus 'Determination of Merit'" },
+        { "url": "https://parhlai.com/blog/ecat-aggregate-calculator", "kind": "secondary" },
+        { "url": "https://apply.uet.edu.pk/faqs", "kind": "official", "note": "minimum 50% aggregate; formula is on the admission portal" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "pieas",
+      "name": "PIEAS",
+      "fullName": "Pakistan Institute of Engineering & Applied Sciences",
+      "city": "Islamabad",
+      "sector": "public",
+      "fields": ["engineering", "computing"],
+      "admissionsUrl": "https://admissions.pieas.edu.pk",
+      "contact": null,
+      "formulas": [
+        {
+          "id": "pieas-bs",
+          "label": "BS programmes",
+          "fields": ["engineering", "computing"],
+          "weights": { "ssc": 15, "hssc": 25, "test": 60 },
+          "hsscBasis": "part1",
+          "testIds": ["pieas-test", "sat"],
+          "testScoreType": "percentile",
+          "defaultTestTotal": null,
+          "computable": true,
+          "notes": "Test component is the PIEAS test PERCENTILE score (best percentile if you sit more than once). Ask the student for their percentile, not raw marks. O/A-level handling is not stated on the FAQ."
+        }
+      ],
+      "groupRules": [
+        "Pre-Medical students are eligible for BS CIS without additional Mathematics, but not for BS engineering unless they also passed an additional Mathematics paper (official FAQ)."
+      ],
+      "confidence": "high",
+      "verifyNote": "Read directly from the PIEAS FAQ. Some sites list swapped weights (SSC 25 / FSc 15) or an O/A-level 40% slot; follow the official FAQ.",
+      "sources": [
+        { "url": "https://admissions.pieas.edu.pk/FAQs.html", "kind": "official" },
+        { "url": "https://admissions.pieas.edu.pk/Admissions/Contents/Information%20leaflet%20BS-Programs-Updated_02012026.pdf", "kind": "official", "note": "BS information leaflet (2026 update)" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "ned",
+      "name": "NED",
+      "fullName": "NED University of Engineering & Technology",
+      "city": "Karachi",
+      "sector": "public",
+      "fields": ["engineering", "computing"],
+      "admissionsUrl": "https://www.neduet.edu.pk",
+      "contact": null,
+      "formulas": [
+        {
+          "id": "ned-all",
+          "label": "All undergraduate programmes (BE, BS)",
+          "fields": ["engineering", "computing"],
+          "weights": { "ssc": 0, "hssc": 40, "test": 60 },
+          "hsscBasis": "part1",
+          "testIds": ["ned-test"],
+          "testScoreType": "marks",
+          "defaultTestTotal": 100,
+          "testPassPct": 50,
+          "computable": true,
+          "notes": "Matric is not part of NED's formula. HSC Part-I marks are used (O-level marks or equivalent for A-level candidates). Older cycles used 50/50, so ignore pre-2025 pages."
+        }
+      ],
+      "confidence": "high",
+      "verifyNote": "From NED's 2026 FAQ PDF. Confirm the test pass mark each cycle.",
+      "sources": [
+        { "url": "https://www.neduet.edu.pk/sites/default/files/Admissions-2026/FAQ.pdf", "kind": "official" },
+        { "url": "https://propakistani.pk/2026/03/27/ned-university-announces-admissions-schedule-for-2026-27/amp/", "kind": "secondary", "note": "50% to pass the test; 60/40 weighting" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "air",
+      "name": "Air University",
+      "fullName": "Air University",
+      "city": "Islamabad (main campus; other campuses incl. Kamra on au.edu.pk)",
+      "sector": "public",
+      "fields": ["engineering", "computing", "business"],
+      "admissionsUrl": "https://au.edu.pk/Pages/Admission/prepare_adm_test.aspx",
+      "contact": null,
+      "formulas": [
+        {
+          "id": "air-engineering",
+          "label": "Engineering programmes",
+          "fields": ["engineering"],
+          "weights": { "ssc": 10, "hssc": 50, "test": 40 },
+          "hsscBasis": "unknown",
+          "testIds": ["au-cbt"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "computable": true
+        },
+        {
+          "id": "air-non-engineering",
+          "label": "Non-engineering programmes (CS, business, etc.)",
+          "fields": ["computing", "business"],
+          "weights": { "ssc": 15, "hssc": 35, "test": 50 },
+          "hsscBasis": "unknown",
+          "testIds": ["au-cbt", "sat", "nat"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "computable": true,
+          "notes": "BBA candidates with SAT-I 1100+ or NAT 50+ (taken within one year) may be exempted from the AU test (Kamra campus page)."
+        }
+      ],
+      "confidence": "high",
+      "verifyNote": "Formula read from the official AU admission test page.",
+      "sources": [
+        { "url": "https://au.edu.pk/Pages/Admission/prepare_adm_test.aspx", "kind": "official" },
+        { "url": "https://au.edu.pk/pages/Kamra_Campus/Admission/Kamra_Preparation_for_Adm_test.aspx", "kind": "official", "note": "test exemptions" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "umt",
+      "name": "UMT",
+      "fullName": "University of Management & Technology",
+      "city": "Lahore",
+      "sector": "private",
+      "fields": ["business", "computing", "engineering", "social-sciences"],
+      "fieldsNote": "UMT is a broad university; verify the specific programme.",
+      "admissionsUrl": "https://admissions.umt.edu.pk",
+      "contact": { "phone": "+92 42 35212801-10", "email": null, "page": "https://admissions.umt.edu.pk/Admissions-Schedule.aspx", "sourceUrl": "https://admissions.umt.edu.pk/Admissions-Schedule.aspx" },
+      "formulas": [
+        {
+          "id": "umt-general",
+          "label": "Undergraduate (general)",
+          "fields": ["business", "computing", "social-sciences"],
+          "weights": { "ssc": 20, "hssc": 50, "test": 30 },
+          "hsscBasis": "unknown",
+          "testIds": ["umt-test"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "computable": true,
+          "notes": "Interview may also be required."
+        },
+        {
+          "id": "umt-engineering",
+          "label": "Engineering programmes",
+          "fields": ["engineering"],
+          "weights": { "ssc": null, "hssc": null, "test": null },
+          "hsscBasis": "unknown",
+          "testIds": ["ecat", "net", "nat", "ned-test"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "computable": false,
+          "notes": "Per PEC rules on UMT's page: the entry test must be passed with at least 33% and carry at least 33% weight. Tests by UET, NED/MUET, NUST, NTS, ETEA or another recognised body are accepted. Exact split not published there."
+        }
+      ],
+      "confidence": "high",
+      "verifyNote": "General formula is from the official admissions page. Engineering split still unknown.",
+      "sources": [
+        { "url": "https://admissions.umt.edu.pk/Admissions-Schedule.aspx", "kind": "official" },
+        { "url": "https://sen.umt.edu.pk/Engineering-Admission-Policy-and-Entry-Test.aspx", "kind": "official" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "bahria",
+      "name": "Bahria University",
+      "fullName": "Bahria University",
+      "city": "Islamabad, Karachi, Lahore",
+      "sector": "public",
+      "fields": ["business", "computing", "engineering"],
+      "admissionsUrl": "https://bahria.edu.pk",
+      "contact": null,
+      "formulas": [
+        {
+          "id": "bahria-bs",
+          "label": "BS programmes",
+          "fields": ["business", "computing", "engineering"],
+          "weights": { "ssc": 0, "hssc": 50, "test": 50 },
+          "hsscBasis": "unknown",
+          "testIds": ["bahria-test", "sat"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "computable": false,
+          "notes": "50/50 comes from secondary sources only. Bahria's medical college admits through NUMS MDCAT (see mbbs-bds)."
+        }
+      ],
+      "confidence": "low",
+      "verifyNote": "Confirm the BS formula on bahria.edu.pk before enabling the calculator.",
+      "sources": [
+        { "url": "https://parhlai.com/merit-calculator/bahria", "kind": "secondary" },
+        { "url": "https://archive.bahria.edu.pk/bumdc/index.php/merit-calculations-criteria", "kind": "official", "note": "medical college affiliated with NUMS" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "pu",
+      "name": "Punjab University",
+      "fullName": "University of the Punjab",
+      "city": "Lahore",
+      "sector": "public",
+      "fields": ["sciences", "social-sciences", "business", "computing", "engineering"],
+      "admissionsUrl": "https://pu.edu.pk",
+      "contact": null,
+      "formulas": [
+        {
+          "id": "pu-bs",
+          "label": "BS (first semester), most departments",
+          "fields": ["sciences", "social-sciences", "business", "computing"],
+          "weights": { "ssc": null, "hssc": null, "test": 25 },
+          "hsscBasis": "unknown",
+          "testIds": ["pu-test"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "computable": false,
+          "notes": "PU Admission Test = 25% of merit; the rest is academic record under PU's own basic formula, plus extra marks such as Hafiz-e-Quran (20 marks). Last year's PU test result is not valid for new admissions. PU publishes its own merit calculator, so link to it."
+        },
+        {
+          "id": "pu-engineering",
+          "label": "Undergraduate engineering",
+          "fields": ["engineering"],
+          "weights": { "ssc": null, "hssc": null, "test": 33 },
+          "hsscBasis": "unknown",
+          "testIds": ["ecat", "net", "pu-test"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "computable": false,
+          "notes": "ECAT, the NUST engineering test, or PU-E/PU-M/PU-CSP are accepted for some engineering programmes."
+        }
+      ],
+      "confidence": "low",
+      "verifyNote": "Link to PU's own merit calculator instead of reimplementing the formula.",
+      "sources": [
+        { "url": "https://pu.edu.pk/page/detail/admission-test-for-undergraduate-programs-2023-24", "kind": "official", "note": "test weight 25% (2023-24 page)" },
+        { "url": "https://pu.edu.pk/home/admission_notice/573", "kind": "official", "note": "last year's test not valid" },
+        { "url": "https://pakobserver.net/online-merit-calculator-for-punjab-university-undergraduate-admissions-2024/", "kind": "secondary", "note": "engineering test weight 33%" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "itu",
+      "name": "ITU",
+      "fullName": "Information Technology University",
+      "city": "Lahore",
+      "sector": "public",
+      "fields": ["computing", "engineering", "business", "social-sciences"],
+      "admissionsUrl": "https://itu.edu.pk/admissions/application-process/",
+      "contact": null,
+      "formulas": [
+        {
+          "id": "itu-mt-fintech",
+          "label": "BS Management & Technology, BS Financial Technology",
+          "fields": ["business"],
+          "weights": { "ssc": null, "hssc": null, "test": 60 },
+          "hsscBasis": "unknown",
+          "testIds": ["itu-test", "sat", "nat"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "computable": false,
+          "notes": "Official page: academic record 40% + admission test/SAT-I/NTS 60%. The split of the 40% between Matric and HSSC is not stated."
+        },
+        {
+          "id": "itu-other",
+          "label": "Other BS programmes",
+          "fields": ["computing", "engineering", "social-sciences"],
+          "weights": { "ssc": null, "hssc": null, "test": null },
+          "hsscBasis": "unknown",
+          "testIds": ["itu-test", "ecat", "nat", "usat"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "computable": false,
+          "notes": "The official page lists a 50/50 option, but which programmes it covers was unclear; a secondary source says 70% academics / 30% test. Exemptions listed: ECAT, NTS NAT-IE / NAT-ICS, HEC USAT-E / USAT-CS."
+        }
+      ],
+      "confidence": "low",
+      "verifyNote": "Read itu.edu.pk admissions and confirm the formula per programme.",
+      "sources": [
+        { "url": "https://itu.edu.pk/?p=24653", "kind": "official" },
+        { "url": "https://blog.maqsad.io/blog/itu-merit-list-results", "kind": "secondary" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "qau",
+      "name": "Quaid-i-Azam University",
+      "fullName": "Quaid-i-Azam University",
+      "city": "Islamabad",
+      "sector": "public",
+      "fields": ["sciences", "social-sciences"],
+      "admissionsUrl": "https://qau.edu.pk",
+      "contact": null,
+      "formulas": [
+        {
+          "id": "qau-academic",
+          "label": "Academic-record portion",
+          "fields": ["sciences", "social-sciences"],
+          "weights": { "ssc": 30, "hssc": 70, "test": null },
+          "hsscBasis": "part1",
+          "testIds": [],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "computable": false,
+          "notes": "Official page: merit from academic record (30% Matric, 70% Intermediate Part-I) and a written test. How the test is combined is not stated."
+        }
+      ],
+      "confidence": "low",
+      "verifyNote": "Read the current QAU admission policy.",
+      "sources": [{ "url": "https://qau.edu.pk/?p=11045", "kind": "official" }],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "lums",
+      "name": "LUMS",
+      "fullName": "Lahore University of Management Sciences",
+      "city": "Lahore",
+      "sector": "private",
+      "fields": ["computing", "engineering", "business", "sciences", "social-sciences"],
+      "admissionsUrl": "https://lums.edu.pk/node/649",
+      "contact": { "phone": "+92 42 3560 8000 Ext. 2177", "email": null, "page": "https://lums.edu.pk/programmes/bs-computer-science", "sourceUrl": "https://lums.edu.pk/programmes/bs-electrical-engineering" },
+      "formulas": [],
+      "noFormula": true,
+      "admissionNote": "LUMS reviews academic background, admission test performance, the application and an interview if called. It publishes no aggregate formula and no minimum SAT/ACT score. Show requirements and timing, never an aggregate. The Fall 2026 application deadline was 27 January 2026, so applications happen during Class 12. A/O-level applicants must meet IBCC verification requirements.",
+      "testIds": ["sat", "act", "lcat"],
+      "confidence": "high",
+      "verifyNote": "Check the deadline for the next intake on LUMS admissions.",
+      "sources": [
+        { "url": "https://lums.edu.pk/node/901", "kind": "official" },
+        { "url": "https://lums.edu.pk/node/640", "kind": "official", "note": "FAQ: deadline 27 Jan 2026; no minimum SAT/ACT" },
+        { "url": "https://lums.edu.pk/node/649", "kind": "official", "note": "IBCC/HEC verification" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "iba",
+      "name": "IBA Karachi",
+      "fullName": "Institute of Business Administration, Karachi",
+      "city": "Karachi",
+      "sector": "public",
+      "fields": ["business", "computing", "social-sciences", "sciences"],
+      "fieldsNote": "Schools: Business; Economics & Social Sciences; Mathematics & Computer Science.",
+      "admissionsUrl": "https://admissions.iba.edu.pk/AdmissionPolicy.php",
+      "contact": null,
+      "formulas": [],
+      "noFormula": true,
+      "admissionNote": "Admission is via the IBA Aptitude Test or SAT, plus interview for some programmes. A secondary source says IBA does not publish a weightage formula. An official 2015 result sheet used '80% Test/SAT + 20% Interview', but that is outdated. Show no aggregate.",
+      "testIds": ["iba-test", "sat"],
+      "confidence": "medium",
+      "verifyNote": "Confirm on admissions.iba.edu.pk whether a formula is published for the current cycle.",
+      "sources": [
+        { "url": "https://admissions.iba.edu.pk/AdmissionPolicy.php", "kind": "official", "note": "one aptitude test for both campuses" },
+        { "url": "https://cs.iba.edu.pk/bscs/eligibility-criteria.php", "kind": "official", "note": "SAT merit list announced with IBA test results" },
+        { "url": "https://maqsad.io/bcat/iba-syllabus", "kind": "secondary", "note": "common test for all three schools from Fall 2027; no published formula" }
+      ],
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "mbbs-bds",
+      "name": "Medical & dental colleges",
+      "fullName": "MBBS / BDS admissions (public and private colleges)",
+      "city": "Nationwide",
+      "sector": "mixed",
+      "fields": ["medical"],
+      "admissionsUrl": "https://pmdc.pk",
+      "contact": null,
+      "formulas": [
+        {
+          "id": "mdcat-merit",
+          "label": "MBBS / BDS",
+          "fields": ["medical"],
+          "weights": { "ssc": 10, "hssc": 40, "test": 50 },
+          "hsscBasis": "full",
+          "testIds": ["mdcat", "nums-mdcat"],
+          "testScoreType": "marks",
+          "defaultTestTotal": null,
+          "minHSSC": 60,
+          "computable": true,
+          "notes": "Default test total comes from the chosen test in tests.json (PMDC MDCAT 2026 = 180 MCQs). HSSC must include Biology and Chemistry, plus Physics or Mathematics (reported for Punjab). Provincial admitting bodies run the merit lists."
+        }
+      ],
+      "confidence": "high",
+      "verifyNote": "10/40/50 confirmed on UHS's aggregate sheet and in PMDC regulations coverage. Check the MDCAT total each year.",
+      "sources": [
+        { "url": "https://uhs.edu.pk/mcat/aggregate.pdf", "kind": "official" },
+        { "url": "https://bahria.edu.pk/buhsci/index.php/merit-criteria-1", "kind": "official", "note": "NUMS colleges: MDCAT 50 / FSc 40 / SSC 10" },
+        { "url": "https://thepakistanconnect.com/?p=139729", "kind": "secondary", "note": "Oct 2026: 50/40/10; at least 60% in FSc" },
+        { "url": "https://techjuice.pk/punjab-medical-college-admissions-to-follow-new-merit-formula", "kind": "secondary", "note": "Biology and Chemistry plus Physics or Maths" }
+      ],
+      "lastVerified": "2026-11-28"
+    }
+  ]
+}

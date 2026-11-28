@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "source": "https://ibcc.edu.pk/?p=5225",
+    "readOn": "2026-11-28",
+    "use": "ESTIMATE ONLY (P2 feature). The MVP asks O/A-level students to type the equivalence marks from their IBCC certificate or IBCC's own process. If you build an estimator, label it 'Estimate — your IBCC certificate is what universities use'.",
+    "limits": [
+      "A* / grade 9 is 'above 90' and, for the 2026 session, IBCC publishes subject-wise A* values in separate PDFs (not read). An estimator cannot be exact for A*.",
+      "The page does not say which subjects count. A secondary source reports a 17 Feb 2026 notification: for O-levels completed in 2026 or later, only compulsory subjects count. Not confirmed on IBCC."
+    ]
+  },
+  "letterGrades": { "A*": "above 90 (from 2021 session; subject-wise for 2026)", "A": 85, "B": 75, "C": 65, "D": 55, "E": 45, "F": null, "G": null },
+  "numericGrades": { "9": "above 90 (from 2021 session; subject-wise for 2026)", "8": 87, "7": 82, "6": 77, "5": 70, "4": 60, "3": 50, "2": 40, "1": null },
+  "nullMeans": "Not applicable for IBCC equivalence"
+}

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "note": "Board choice is used for labels, textbook links and the O/A-level path. It never changes the maths: the calculator always asks for obtained AND total marks, because totals differ by board and year.",
+    "priority": "FBISE and Cambridge O/A-levels first (product decision), then Punjab boards, then 'Other'."
+  },
+  "systems": [
+    { "id": "pk-boards", "label": "Matric + Intermediate (Pakistani board)" },
+    { "id": "cambridge", "label": "O-levels + A-levels (IBCC equivalence)" }
+  ],
+  "boards": [
+    { "id": "fbise", "name": "Federal Board (FBISE)", "system": "pk-boards", "group": "fbise", "priority": 1, "url": "https://www.fbise.edu.pk" },
+    { "id": "cambridge", "name": "Cambridge International (O/A-levels)", "system": "cambridge", "group": "cambridge", "priority": 1, "url": "https://www.cambridgeinternational.org", "equivalenceUrl": "https://ibcc.edu.pk/?p=5225" },
+    { "id": "bise-lahore", "name": "BISE Lahore", "system": "pk-boards", "group": "punjab", "priority": 2 },
+    { "id": "bise-gujranwala", "name": "BISE Gujranwala", "system": "pk-boards", "group": "punjab", "priority": 2 },
+    { "id": "bise-rawalpindi", "name": "BISE Rawalpindi", "system": "pk-boards", "group": "punjab", "priority": 2 },
+    { "id": "bise-faisalabad", "name": "BISE Faisalabad", "system": "pk-boards", "group": "punjab", "priority": 2 },
+    { "id": "bise-multan", "name": "BISE Multan", "system": "pk-boards", "group": "punjab", "priority": 2 },
+    { "id": "bise-sargodha", "name": "BISE Sargodha", "system": "pk-boards", "group": "punjab", "priority": 2 },
+    { "id": "bise-bahawalpur", "name": "BISE Bahawalpur", "system": "pk-boards", "group": "punjab", "priority": 2 },
+    { "id": "bise-dgkhan", "name": "BISE Dera Ghazi Khan", "system": "pk-boards", "group": "punjab", "priority": 2 },
+    { "id": "bise-sahiwal", "name": "BISE Sahiwal", "system": "pk-boards", "group": "punjab", "priority": 2 },
+    { "id": "aku-eb", "name": "Aga Khan University Examination Board (AKU-EB)", "system": "pk-boards", "group": "other", "priority": 3, "url": "https://examinationboard.aku.edu" },
+    { "id": "other-pk", "name": "Other Pakistani board (Sindh, KP, Balochistan, AJK, GB…)", "system": "pk-boards", "group": "other", "priority": 3 }
+  ],
+  "groups": {
+    "ssc": [
+      { "id": "science-biology", "label": "Science (with Biology)" },
+      { "id": "science-computer", "label": "Science (with Computer Science)" },
+      { "id": "humanities", "label": "Humanities / Arts" },
+      { "id": "o-level", "label": "O-levels" }
+    ],
+    "hssc": [
+      { "id": "pre-medical", "label": "FSc Pre-Medical", "fields": ["medical", "sciences"] },
+      { "id": "pre-engineering", "label": "FSc Pre-Engineering", "fields": ["engineering", "computing", "sciences"] },
+      { "id": "ics", "label": "ICS", "fields": ["computing", "engineering"] },
+      { "id": "icom", "label": "I.Com", "fields": ["business"] },
+      { "id": "fa", "label": "FA / Humanities", "fields": ["social-sciences", "business"] },
+      { "id": "a-level-science", "label": "A-levels (science subjects)", "fields": ["medical", "engineering", "computing", "sciences"] },
+      { "id": "a-level-other", "label": "A-levels (other subjects)", "fields": ["business", "social-sciences"] }
+    ],
+    "note": "hssc.fields is a soft hint for ordering suggestions, NOT an eligibility decision. Eligibility facts come from roadmap.json groupRequirements and each university's notes."
+  },
+  "domiciles": ["Punjab", "Sindh", "Khyber Pakhtunkhwa", "Balochistan", "Islamabad (ICT)", "AJK", "Gilgit-Baltistan", "Prefer not to say"]
+}

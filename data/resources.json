@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "lastResearched": "2026-11-28",
+    "rules": [
+      "Free and legal only. Never link pirated PDFs, scanned books on unofficial sites, or paid content presented as free.",
+      "Prefer official sources (boards, PMDC, universities). Third-party prep sites are not linked as 'resources' in the MVP.",
+      "YouTube: link to a specific video or playlist only after a human has opened it and confirmed it plays and matches the topic. Fill verifiedOn and verifiedBy.",
+      "Academies: NOT listed in the MVP (neutrality; we cannot verify quality). Decision can be revisited; see docs/memory.md."
+    ],
+    "kinds": ["official-info", "official-syllabus", "textbook", "practice", "video", "simulation"]
+  },
+  "resources": [
+    { "id": "pctb-ebooks", "title": "Punjab textbooks (free PDF), Class 1–12", "kind": "textbook", "provider": "Punjab Curriculum & Textbook Board (PCTB)",
+      "url": "https://pctb.punjab.gov.pk/E-Books", "free": true, "forStages": ["matric", "hssc-1", "hssc-2"], "forBoards": ["punjab"],
+      "note": "Pick class and medium (English/Urdu), then download a subject. No registration.",
+      "sources": ["https://www.techjuice.pk/?p=190979", "https://bloompakistan.com/?p=139675", "https://examinationboard.aku.edu/learning-materials/Documents/Booklist%202025%20SSC-II.PDF"], "verifiedOn": null },
+    { "id": "punjab-elearn", "title": "Punjab eLearn", "kind": "video", "provider": "School Education Department Punjab with PCTB and PITB",
+      "url": "https://www.elearn.gov.pk/", "free": true, "forStages": ["matric", "hssc-1", "hssc-2"], "forBoards": ["punjab"],
+      "note": "Official government learning portal.", "sources": ["https://www.elearn.gov.pk/"], "verifiedOn": null },
+    { "id": "fbise-textbook-list", "title": "FBISE list of prescribed SSC textbooks", "kind": "textbook", "provider": "FBISE",
+      "url": "https://www.fbise.edu.pk/notifications/ssc/Detail_Text_Book_SSC_Level.pdf", "free": true, "forStages": ["matric"], "forBoards": ["fbise"],
+      "note": "2023 notification. FBISE later notified publishers for the SLO-based exams of classes 9 and 11 (2025). Check fbise.edu.pk for the current list.",
+      "sources": ["https://www.fbise.edu.pk/notifications/ssc/Detail_Text_Book_SSC_Level.pdf", "https://www.dawn.com/news/amp/1821598"], "verifiedOn": null },
+    { "id": "phet", "title": "PhET interactive simulations (physics, chemistry, maths)", "kind": "simulation", "provider": "University of Colorado Boulder",
+      "url": "https://phet.colorado.edu/", "free": true, "forStages": ["matric", "hssc-1", "hssc-2"], "forBoards": ["all"],
+      "note": "Listed in AKU-EB's official SSC-II book list.", "sources": ["https://examinationboard.aku.edu/learning-materials/Documents/Booklist%202025%20SSC-II.PDF"], "verifiedOn": null },
+    { "id": "khan-academy", "title": "Khan Academy", "kind": "video", "provider": "Khan Academy",
+      "url": "https://www.khanacademy.org", "free": true, "forStages": ["matric", "hssc-1", "hssc-2"], "forBoards": ["all"],
+      "note": "Free maths and science lessons in English.", "sources": [], "verifiedOn": null },
+    { "id": "mdcat-2026-notice", "title": "PMDC MDCAT-2026 public notice (pattern and weightage)", "kind": "official-info", "provider": "PMDC",
+      "url": "https://pmdc.pk/Documents/Others/Public%20Notice%20Regarding%20Opening%20of%20Online%20Registration%20Portal%20for%20MDCAT-2026.pdf",
+      "free": true, "forTests": ["mdcat"], "sources": ["https://pmdc.pk/Documents/Others/Public%20Notice%20Regarding%20Opening%20of%20Online%20Registration%20Portal%20for%20MDCAT-2026.pdf"], "verifiedOn": null },
+    { "id": "pieas-leaflet-2026", "title": "PIEAS BS information leaflet (2026 update)", "kind": "official-info", "provider": "PIEAS",
+      "url": "https://admissions.pieas.edu.pk/Admissions/Contents/Information%20leaflet%20BS-Programs-Updated_02012026.pdf",
+      "free": true, "forTests": ["pieas-test"], "sources": ["https://admissions.pieas.edu.pk/Admissions/Contents/Information%20leaflet%20BS-Programs-Updated_02012026.pdf"], "verifiedOn": null },
+    { "id": "ned-faq-2026", "title": "NED undergraduate admissions FAQ 2026", "kind": "official-info", "provider": "NED University",
+      "url": "https://www.neduet.edu.pk/sites/default/files/Admissions-2026/FAQ.pdf",
+      "free": true, "forTests": ["ned-test"], "sources": ["https://www.neduet.edu.pk/sites/default/files/Admissions-2026/FAQ.pdf"], "verifiedOn": null },
+    { "id": "lums-lcat", "title": "LUMS LCAT guidelines and sample questions", "kind": "practice", "provider": "LUMS",
+      "url": "https://lums.edu.pk/programmes/bs-physics", "free": true, "forTests": ["lcat"],
+      "note": "The programme page links to LCAT guidelines and sample Maths/Verbal questions.", "sources": ["https://lums.edu.pk/programmes/bs-physics"], "verifiedOn": null },
+    { "id": "ibcc-grade-conversion", "title": "IBCC O/A-level grade conversion", "kind": "official-info", "provider": "IBCC",
+      "url": "https://ibcc.edu.pk/?p=5225", "free": true, "forBoards": ["cambridge"], "sources": ["https://ibcc.edu.pk/?p=5225"], "verifiedOn": "2026-11-28" }
+  ],
+  "youtube": [],
+  "youtubeTemplate": { "id": "yt-<short-id>", "title": "", "channel": "", "url": "https://www.youtube.com/watch?v=...", "forTests": [], "forSubjects": [], "language": "English | Urdu", "verifiedOn": "YYYY-MM-DD", "verifiedBy": "name" }
+}

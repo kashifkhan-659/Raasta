@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "note": "Authored content (not researched facts). The quiz suggests fields to explore; it is not an aptitude test. Eligibility facts live in roadmap.json groupRequirements.",
+    "scoring": "Sum points per field across answers. Show the top 2 fields. Ties: break by the order of the fields array. If the top score is under 4, show 'You have broad interests' and let the student pick."
+  },
+  "fields": [
+    { "id": "medical", "name": "Medicine & Dentistry", "summary": "MBBS and BDS. Admission is through MDCAT and needs a Pre-Medical background.", "testIds": ["mdcat", "nums-mdcat"] },
+    { "id": "engineering", "name": "Engineering", "summary": "Electrical, mechanical, civil, chemical and more. Most routes need Pre-Engineering or ICS.", "testIds": ["net", "ecat", "giki-test", "pieas-test", "ned-test", "fast-nu-test", "nat"] },
+    { "id": "computing", "name": "Computing & AI", "summary": "Computer science, software engineering, AI, data science and cyber security. Most routes need Mathematics at HSSC.", "testIds": ["net", "fast-nu-test", "nat", "giki-test", "pieas-test", "ned-test", "iba-test", "lcat", "sat"] },
+    { "id": "business", "name": "Business & Finance", "summary": "BBA, accounting & finance, business analytics and fintech.", "testIds": ["fast-nu-test", "iba-test", "lcat", "sat", "nat", "au-cbt"] },
+    { "id": "sciences", "name": "Natural Sciences", "summary": "Physics, chemistry, biology and mathematics degrees.", "testIds": ["net", "lcat", "sat", "pu-test"] },
+    { "id": "social-sciences", "name": "Social Sciences & Humanities", "summary": "Economics, psychology, law, English, history and policy.", "testIds": ["lcat", "sat", "iba-test", "pu-test"] }
+  ],
+  "quiz": [
+    { "id": "q1", "text": "Which subject do you enjoy most?", "options": [
+      { "text": "Biology", "points": { "medical": 2, "sciences": 1 } },
+      { "text": "Mathematics", "points": { "engineering": 1, "computing": 1, "sciences": 1 } },
+      { "text": "Physics", "points": { "engineering": 2, "sciences": 1 } },
+      { "text": "Computer Science", "points": { "computing": 2 } },
+      { "text": "Accounting or Economics", "points": { "business": 2 } },
+      { "text": "English, Urdu or History", "points": { "social-sciences": 2 } }
+    ] },
+    { "id": "q2", "text": "Which sounds most fun for a free afternoon?", "options": [
+      { "text": "Building or fixing something", "points": { "engineering": 2 } },
+      { "text": "Making an app, website or game", "points": { "computing": 2 } },
+      { "text": "Learning how the human body works", "points": { "medical": 2 } },
+      { "text": "Selling something online or running a stall", "points": { "business": 2 } },
+      { "text": "Debating, writing or reading about society", "points": { "social-sciences": 2 } },
+      { "text": "Doing an experiment to see why something happens", "points": { "sciences": 2 } }
+    ] },
+    { "id": "q3", "text": "Pick a problem you would like to solve.", "options": [
+      { "text": "Hospitals are overcrowded", "points": { "medical": 2 } },
+      { "text": "Load-shedding and clean water", "points": { "engineering": 2 } },
+      { "text": "Everyday services should work from a phone", "points": { "computing": 2 } },
+      { "text": "Small businesses can't grow", "points": { "business": 2 } },
+      { "text": "People don't know their rights", "points": { "social-sciences": 2 } },
+      { "text": "Smog and climate change", "points": { "sciences": 2, "engineering": 1 } }
+    ] },
+    { "id": "q4", "text": "In a group project you usually…", "options": [
+      { "text": "Build the actual thing", "points": { "engineering": 1, "computing": 1 } },
+      { "text": "Organise people and deadlines", "points": { "business": 2 } },
+      { "text": "Research and write", "points": { "social-sciences": 1, "sciences": 1 } },
+      { "text": "Present and convince", "points": { "business": 1, "social-sciences": 1 } },
+      { "text": "Check every detail carefully", "points": { "medical": 1, "sciences": 1 } }
+    ] },
+    { "id": "q5", "text": "Where would you rather work?", "options": [
+      { "text": "Face to face with people", "points": { "medical": 1, "business": 1, "social-sciences": 1 } },
+      { "text": "With machines and tools", "points": { "engineering": 2 } },
+      { "text": "With data and screens", "points": { "computing": 2 } },
+      { "text": "In a lab", "points": { "sciences": 2, "medical": 1 } }
+    ] },
+    { "id": "q6", "text": "How do you feel about memorising a lot?", "options": [
+      { "text": "I'm fine with it if the topic interests me", "points": { "medical": 2, "sciences": 1 } },
+      { "text": "I prefer solving problems to memorising", "points": { "engineering": 1, "computing": 1 } },
+      { "text": "I prefer reading and discussing ideas", "points": { "social-sciences": 1, "business": 1 } }
+    ] },
+    { "id": "q7", "text": "What matters most to you in a career?", "options": [
+      { "text": "Helping people directly", "points": { "medical": 2, "social-sciences": 1 } },
+      { "text": "Building things that last", "points": { "engineering": 2 } },
+      { "text": "Creating tech products", "points": { "computing": 2 } },
+      { "text": "Running my own business", "points": { "business": 2 } },
+      { "text": "Discovering new knowledge", "points": { "sciences": 2 } },
+      { "text": "Changing society or policy", "points": { "social-sciences": 2 } }
+    ] },
+    { "id": "q8", "text": "Which group are you in (or planning)?", "options": [
+      { "text": "Pre-Medical", "points": { "medical": 2, "sciences": 1 } },
+      { "text": "Pre-Engineering", "points": { "engineering": 2, "computing": 1 } },
+      { "text": "ICS", "points": { "computing": 2, "engineering": 1 } },
+      { "text": "I.Com", "points": { "business": 2 } },
+      { "text": "FA / Humanities", "points": { "social-sciences": 2 } },
+      { "text": "A-levels or not decided", "points": {} }
+    ] }
+  ]
+}

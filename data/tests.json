@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "lastResearched": "2026-11-28",
+    "rules": [
+      "Show only facts that carry a source. Anything without a source stays in 'todo' and is NOT shown in the UI.",
+      "Test patterns change; always show 'Pattern as of <cycle>' plus the official link.",
+      "Never write syllabus topic lists from memory. Link the official syllabus instead."
+    ]
+  },
+  "tests": [
+    {
+      "id": "net",
+      "name": "NUST Entry Test (NET)",
+      "conductedBy": "NUST",
+      "officialUrl": "https://ugadmissions.nust.edu.pk",
+      "usedBy": ["nust"],
+      "cycle": "2026",
+      "format": { "mcqs": 200, "totalMarks": 200, "durationMin": 180, "negativeMarking": false, "calculator": false, "mode": "Computer-based at most centres; some centres paper-based" },
+      "sections": [
+        { "stream": "Engineering & Computing", "parts": [
+          { "subject": "Mathematics", "mcqs": 100, "weightPct": 50 },
+          { "subject": "Physics", "mcqs": 60, "weightPct": 30 },
+          { "subject": "English", "mcqs": 40, "weightPct": 20 }
+        ] },
+        { "stream": "Applied Sciences", "parts": [
+          { "subject": "Biology", "weightPct": 50 },
+          { "subject": "Chemistry", "weightPct": 30 },
+          { "subject": "English", "weightPct": 20 }
+        ] }
+      ],
+      "attempts": "Runs as several series a year (NET-1 to NET-4); NUST counts your best score.",
+      "confidence": "medium",
+      "notes": "Many sites still show the OLD pattern (Maths 80, Physics 60, Chemistry/CS 30, English 20, Intelligence 10). The 2025 reform changed it to Maths 50% / Physics 30% / English 20% for engineering and computing. Confirm on NUST's portal.",
+      "sources": [
+        { "url": "https://parhlai.com/blog/nust-net-2026-guide", "kind": "secondary" },
+        { "url": "https://www.pakadmissions.com/blog/nust-net-entry-test-complete-guide", "kind": "secondary" },
+        { "url": "https://parhlai.com/blog/what-is-nust-net", "kind": "secondary", "note": "four series; best score counts" }
+      ],
+      "todo": ["Link the official NET syllabus / sample paper page from ugadmissions.nust.edu.pk"]
+    },
+    {
+      "id": "ecat",
+      "name": "ECAT (Engineering College Admission Test)",
+      "conductedBy": "UET Lahore",
+      "officialUrl": "https://apply.uet.edu.pk",
+      "usedBy": ["uet-lahore", "pu", "umt", "itu"],
+      "cycle": "2026",
+      "format": { "mcqs": 100, "totalMarks": 400, "marksPerMcq": 4, "negativeMarking": false },
+      "sections": [
+        { "stream": "Pre-Engineering / ICS", "parts": [
+          { "subject": "Physics", "mcqs": 30, "marks": 120 },
+          { "subject": "Mathematics", "mcqs": 30, "marks": 120 },
+          { "subject": "Chemistry / Computer Science / Statistics", "mcqs": 30, "marks": 120 },
+          { "subject": "English", "mcqs": 10, "marks": 40 }
+        ] }
+      ],
+      "attempts": "In the 2026 cycle ECAT ran in two phases, with results announced in April and July 2026.",
+      "confidence": "medium",
+      "notes": "Older past papers were set under negative-marking rules; current UET rules state no negative marking (as reported). ECAT partner institutions are listed on the ECAT portal (ecat.uet.edu.pk, mentioned by secondary sources).",
+      "sources": [
+        { "url": "https://www.ilmkidunya.com/ecat/ecat-test-syllabus.aspx", "kind": "secondary" },
+        { "url": "https://parhlai.com/blog/ecat-preparation-guide", "kind": "secondary", "note": "4 marks each, out of 400, no negative marking (2026)" },
+        { "url": "https://open-exam-prep.com/study-guides/pk-ecat/ecat-structure-strategy/ecat-format-scoring", "kind": "secondary" },
+        { "url": "https://www.thenews.pk/print/1409619-uet-announces-ecat-results", "kind": "secondary", "note": "results announced 12 Apr 2026" },
+        { "url": "https://www.ilmkidunya.com/ecat/ecat-test-result.aspx", "kind": "secondary", "note": "Phase 2 result, July 2026 update" }
+      ],
+      "todo": ["Confirm the ECAT portal URL and link the official syllabus PDF"]
+    },
+    {
+      "id": "mdcat",
+      "name": "MDCAT (PMDC)",
+      "conductedBy": "Pakistan Medical & Dental Council (PMDC)",
+      "officialUrl": "https://pmdc.pk",
+      "noticeUrl": "https://pmdc.pk/Documents/Others/Public%20Notice%20Regarding%20Opening%20of%20Online%20Registration%20Portal%20for%20MDCAT-2026.pdf",
+      "usedBy": ["mbbs-bds"],
+      "cycle": "2026",
+      "format": { "mcqs": 180, "totalMarks": 180, "durationMin": 180, "negativeMarking": false, "mode": "Paper-based, English language" },
+      "sections": [
+        { "stream": "MBBS / BDS", "parts": [
+          { "subject": "Biology", "mcqs": 81, "weightPct": 45 },
+          { "subject": "Chemistry", "mcqs": 45, "weightPct": 25 },
+          { "subject": "Physics", "mcqs": 36, "weightPct": 20 },
+          { "subject": "English", "mcqs": 9, "weightPct": 5 },
+          { "subject": "Logical Reasoning", "mcqs": 9, "weightPct": 5 }
+        ] }
+      ],
+      "passMarks": { "mbbsPct": 55, "bdsPct": 50, "confidence": "medium" },
+      "attempts": "Once a year. The 2026 test was held on 16 August 2026; PMDC confirmed the 2025 syllabus applied to 2026.",
+      "confidence": "high",
+      "notes": "Some sites (including pmdc.org.pk, which is NOT the official council site) show a 200-MCQ pattern; the official 2026 PMDC notice says 180 MCQs.",
+      "sources": [
+        { "url": "https://pmdc.pk/Documents/Others/Public%20Notice%20Regarding%20Opening%20of%20Online%20Registration%20Portal%20for%20MDCAT-2026.pdf", "kind": "official" },
+        { "url": "https://parhlai.com/blog/mdcat-2026-syllabus", "kind": "secondary", "note": "subject split" },
+        { "url": "https://maqsad.io/mdcat-syllabus", "kind": "secondary", "note": "PMDC confirmed on 19 May 2026 that the syllabus was unchanged" },
+        { "url": "https://nearpeer.org/blog/MDCAT/mdcat-2026-syllabus-updated-complete-subject-wise-sub-topic-breakdown", "kind": "secondary", "note": "exam date 16 Aug 2026" },
+        { "url": "https://gotest.com.pk/mdcat/new-mdcat-syllabus-chapter-wise", "kind": "secondary", "note": "pass marks 55% / 50%" }
+      ],
+      "todo": ["Link the official PMDC syllabus PDF directly"]
+    },
+    {
+      "id": "nums-mdcat",
+      "name": "NUMS MDCAT",
+      "conductedBy": "National University of Medical Sciences (NUMS)",
+      "officialUrl": null,
+      "usedBy": ["mbbs-bds", "bahria"],
+      "format": { "totalMarks": 200 },
+      "confidence": "low",
+      "notes": "Used by NUMS-affiliated colleges (e.g. Bahria University Medical & Dental College). 200-mark total is from a secondary source.",
+      "sources": [
+        { "url": "https://archive.bahria.edu.pk/bumdc/index.php/merit-calculations-criteria", "kind": "official", "note": "affiliated with NUMS" },
+        { "url": "https://www.toolsfluent.com/blog/nums-aggregate-formula-2026", "kind": "secondary", "note": "200-mark test" }
+      ],
+      "todo": ["Find the official NUMS admissions URL", "Confirm total marks and format"]
+    },
+    {
+      "id": "nat",
+      "name": "NTS NAT (National Aptitude Test)",
+      "conductedBy": "National Testing Service (NTS)",
+      "officialUrl": "https://www.nts.org.pk",
+      "usedBy": ["comsats", "fast", "air", "itu"],
+      "categories": ["NAT-IE (engineering)", "NAT-ICS (computing)", "NAT-ICOM (commerce)", "NAT-IGS (general science)"],
+      "confidence": "medium",
+      "notes": "Categories are from FAST's official eligibility page. Validity period and pattern: check nts.org.pk.",
+      "sources": [
+        { "url": "https://nu.edu.pk/admissions/eligibilitycriteria", "kind": "official" },
+        { "url": "https://parhlai.com/blog/comsats-admission", "kind": "secondary" }
+      ],
+      "todo": ["Add NAT pattern (MCQs, sections, marks) from nts.org.pk"]
+    },
+    {
+      "id": "fast-nu-test",
+      "name": "FAST-NUCES Admission Test",
+      "conductedBy": "FAST-NUCES",
+      "officialUrl": "https://admissions.nu.edu.pk",
+      "usedBy": ["fast"],
+      "format": { "mode": "Online, computer-based" },
+      "confidence": "medium",
+      "notes": "Students choose ONE of: FAST test, SAT, or NTS NAT (official).",
+      "sources": [
+        { "url": "https://www.nu.edu.pk/Admissions/ProspectusUpload/Admission%20Information.pdf", "kind": "official" },
+        { "url": "https://nu.edu.pk/admissions/eligibilitycriteria", "kind": "official" }
+      ],
+      "todo": ["Add sections and marks from FAST's official test information"]
+    },
+    {
+      "id": "giki-test",
+      "name": "GIKI Admission Test",
+      "conductedBy": "GIKI",
+      "officialUrl": "https://giki.edu.pk/admissions/admissions-undergraduates/admission-selection/",
+      "usedBy": ["giki"],
+      "confidence": "low",
+      "notes": "Test = 85% of merit (official). Format details conflict between secondary sources (CBT vs paper, negative marking yes/no), so none are shown.",
+      "sources": [{ "url": "https://giki.edu.pk/admissions/admissions-undergraduates/eligibility-criteria", "kind": "official" }],
+      "todo": ["Get the format from GIKI's official prospectus"]
+    },
+    {
+      "id": "pieas-test",
+      "name": "PIEAS Admission Test",
+      "conductedBy": "PIEAS",
+      "officialUrl": "https://admissions.pieas.edu.pk",
+      "usedBy": ["pieas"],
+      "format": { "mcqs": 100, "durationMin": 180, "negativeMarking": false },
+      "scoring": "Merit uses your percentile score; best percentile counts if you sit more than once (official FAQ).",
+      "subjectsNote": "English, Mathematics and Physics, plus Chemistry or Computer Science depending on group. Pre-Medical papers use SSC-level Maths (secondary). Exact MCQ split: see the official leaflet.",
+      "confidence": "medium",
+      "sources": [
+        { "url": "https://admissions.pieas.edu.pk/FAQs.html", "kind": "official" },
+        { "url": "https://parhlai.com/blog/pieas-entry-test", "kind": "secondary" },
+        { "url": "https://www.eduvision.edu.pk/entry-test/pieas-entry-test--pattern-deadline-weightage-aggregate-merit", "kind": "secondary", "note": "2024: 100 MCQs, 3 hrs, no negative marking" }
+      ],
+      "todo": ["Copy the MCQ split from the official 2026 leaflet PDF"]
+    },
+    {
+      "id": "ned-test",
+      "name": "NED Pre-Admission Entry Test",
+      "conductedBy": "NED University",
+      "officialUrl": "https://www.neduet.edu.pk",
+      "usedBy": ["ned"],
+      "format": { "totalMarks": 100, "passPct": 50 },
+      "confidence": "medium",
+      "sources": [
+        { "url": "https://www.neduet.edu.pk/sites/default/files/Admissions-2026/FAQ.pdf", "kind": "official" },
+        { "url": "https://propakistani.pk/2026/03/27/ned-university-announces-admissions-schedule-for-2026-27/amp/", "kind": "secondary" },
+        { "url": "https://tribune.com.pk/story/2199723/ned-university-changes-admissions-policy-amid-pandemic", "kind": "secondary", "note": "100-mark test, 50% to pass" }
+      ],
+      "todo": ["Add sections from NED's official prospectus"]
+    },
+    {
+      "id": "au-cbt",
+      "name": "Air University CBT",
+      "conductedBy": "Air University",
+      "officialUrl": "https://au.edu.pk/Pages/Admission/prepare_adm_test.aspx",
+      "usedBy": ["air"],
+      "format": { "mcqs": 100, "durationMin": 120, "mode": "Computer-based" },
+      "sections": [
+        { "stream": "Engineering", "parts": [
+          { "subject": "English", "weightPct": 20 },
+          { "subject": "Mathematics", "weightPct": 45 },
+          { "subject": "Physics", "weightPct": 35 }
+        ] },
+        { "stream": "Business (Kamra campus, AUSOM programmes)", "parts": [
+          { "subject": "English", "weightPct": 60 },
+          { "subject": "Mathematics", "weightPct": 40 }
+        ] }
+      ],
+      "confidence": "medium",
+      "sources": [
+        { "url": "https://www.eduvision.edu.pk/entry-test/air-uni-test-pattern-deadline-weightage-aggregate-merit", "kind": "secondary" },
+        { "url": "https://au.edu.pk/pages/Kamra_Campus/Admission/Kamra_Preparation_for_Adm_test.aspx", "kind": "official" }
+      ]
+    },
+    {
+      "id": "lcat",
+      "name": "LCAT (LUMS Common Admission Test)",
+      "conductedBy": "LUMS",
+      "officialUrl": "https://lums.edu.pk/programmes/bs-physics",
+      "usedBy": ["lums"],
+      "format": { "mode": "Paper-based, multiple-choice; similar to the SAT but format and duration may differ" },
+      "confidence": "high",
+      "notes": "LUMS also accepts SAT and ACT, with no minimum score required.",
+      "sources": [
+        { "url": "https://lums.edu.pk/programmes/bs-electrical-engineering", "kind": "official" },
+        { "url": "https://lums.edu.pk/node/640", "kind": "official" }
+      ]
+    },
+    {
+      "id": "sat",
+      "name": "SAT",
+      "conductedBy": "College Board",
+      "officialUrl": "https://www.collegeboard.org",
+      "usedBy": ["lums", "iba", "fast", "nust", "pieas", "itu", "air", "bahria"],
+      "confidence": "medium",
+      "notes": "Accepted as an alternative route by several universities; each sets its own rules (e.g. NUST reserves limited SAT seats, PIEAS uses SAT-II subject scores). Show the per-university note, not a general claim.",
+      "sources": [
+        { "url": "https://nu.edu.pk/admissions/eligibilitycriteria", "kind": "official" },
+        { "url": "https://admissions.pieas.edu.pk/FAQs.html", "kind": "official" },
+        { "url": "https://lums.edu.pk/node/640", "kind": "official" }
+      ]
+    },
+    {
+      "id": "act",
+      "name": "ACT",
+      "conductedBy": "ACT",
+      "officialUrl": "https://www.act.org",
+      "usedBy": ["lums"],
+      "confidence": "high",
+      "sources": [{ "url": "https://lums.edu.pk/node/640", "kind": "official" }]
+    },
+    {
+      "id": "iba-test",
+      "name": "IBA Aptitude Test",
+      "conductedBy": "IBA Karachi",
+      "officialUrl": "https://admissions.iba.edu.pk/AdmissionPolicy.php",
+      "usedBy": ["iba"],
+      "confidence": "medium",
+      "notes": "One aptitude test for both IBA campuses (official). From Fall 2027, one common test for all three undergraduate schools (secondary).",
+      "sources": [
+        { "url": "https://admissions.iba.edu.pk/AdmissionPolicy.php", "kind": "official" },
+        { "url": "https://maqsad.io/bcat/iba-syllabus", "kind": "secondary" }
+      ],
+      "todo": ["Add sections from IBA's official test page"]
+    },
+    {
+      "id": "pu-test",
+      "name": "PU Undergraduate Admission Test",
+      "conductedBy": "University of the Punjab",
+      "officialUrl": "https://pu.edu.pk/page/detail/admission-test-for-undergraduate-programs-2023-24",
+      "usedBy": ["pu"],
+      "categories": ["PU-E (Pre-Engineering)", "PU-M (Pre-Medical)", "PU-COM (Commerce)", "other streams: see PU page"],
+      "confidence": "medium",
+      "notes": "25% of merit for most BS programmes. Last year's results are not valid for new admissions. The categories page is from the 2023-24 cycle.",
+      "sources": [
+        { "url": "https://pu.edu.pk/page/detail/admission-test-for-undergraduate-programs-2023-24", "kind": "official" },
+        { "url": "https://pu.edu.pk/home/admission_notice/573", "kind": "official" }
+      ]
+    },
+    {
+      "id": "itu-test",
+      "name": "ITU Admission Test",
+      "conductedBy": "ITU",
+      "officialUrl": "https://itu.edu.pk/admissions/application-process/",
+      "usedBy": ["itu"],
+      "confidence": "medium",
+      "notes": "Exemption possible with ECAT, NTS NAT-IE / NAT-ICS, or HEC USAT-E / USAT-CS (official page from an earlier cycle).",
+      "sources": [{ "url": "https://itu.edu.pk/?p=24653", "kind": "official" }]
+    },
+    {
+      "id": "umt-test",
+      "name": "UMT Entrance Test",
+      "conductedBy": "UMT",
+      "officialUrl": "https://admissions.umt.edu.pk",
+      "usedBy": ["umt"],
+      "confidence": "medium",
+      "sources": [{ "url": "https://admissions.umt.edu.pk/Admissions-Schedule.aspx", "kind": "official" }]
+    },
+    {
+      "id": "usat",
+      "name": "HEC USAT",
+      "conductedBy": "HEC Education Testing Council",
+      "officialUrl": "http://etc.hec.gov.pk",
+      "usedBy": ["itu"],
+      "confidence": "medium",
+      "sources": [
+        { "url": "https://itu.edu.pk/?p=24653", "kind": "official", "note": "USAT-E / USAT-CS accepted for exemption" },
+        { "url": "https://www.nu.edu.pk/admissions/eligibilitycriteria", "kind": "official", "note": "links etc.hec.gov.pk for HEC tests" }
+      ]
+    },
+    {
+      "id": "bahria-test",
+      "name": "Bahria University Entry Test",
+      "conductedBy": "Bahria University",
+      "officialUrl": "https://bahria.edu.pk",
+      "usedBy": ["bahria"],
+      "confidence": "low",
+      "sources": [{ "url": "https://archive.bahria.edu.pk/index.php/admission-procedure/", "kind": "official", "note": "older page; SAT-I option for non-engineering" }],
+      "todo": ["Confirm the current test and format"]
+    }
+  ]
+}
