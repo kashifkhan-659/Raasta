@@ -33,7 +33,8 @@ export async function POST(req: Request) {
     const ai = validateAiSummary(raw, facts);
     if (!ai) return standard();
     return Response.json({ ok: true, source: "ai", summary: ai, facts });
-  } catch {
+  } catch (e) {
+    console.warn("summary ai failed", e instanceof Error ? e.message : "unknown");
     return standard();
   }
 }

@@ -138,11 +138,14 @@ export function validateAiSummary(raw: unknown, f: Facts): Summary | null {
   const tIds = new Set(f.tests.map((t) => t.id).concat(f.alsoAccepted.map((t) => t.id)));
   const uIds = new Set(f.universities.map((u) => u.id));
   const sIds = new Set(f.scholarships.map((x) => x.id));
+  // A section the AI skipped (or whose ids were all dropped) falls back to the standard text, so nothing in FACTS goes missing.
+  const std = standardSummary(f);
+  const or = <T,>(ai: T[], fallback: T[]) => (ai.length ? ai : fallback);
   return {
     ...s,
-    testPlan: s.testPlan.filter((t) => tIds.has(t.testId)),
-    universityNotes: s.universityNotes.filter((u) => uIds.has(u.universityId)),
-    scholarshipNotes: s.scholarshipNotes.filter((x) => sIds.has(x.scholarshipId)),
+    testPlan: or(s.testPlan.filter((t) => tIds.has(t.testId)), std.testPlan),
+    universityNotes: or(s.universityNotes.filter((u) => uIds.has(u.universityId)), std.universityNotes),
+    scholarshipNotes: or(s.scholarshipNotes.filter((x) => sIds.has(x.scholarshipId)), std.scholarshipNotes),
   };
 }
 

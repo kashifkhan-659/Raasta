@@ -33,6 +33,12 @@ describe("summary", () => {
     expect(s.universityNotes.map((u) => u.universityId)).toEqual(["nust"]);
   });
 
+  it("fills a skipped section from the standard summary", () => {
+    const s = validateAiSummary(good, facts)!;
+    expect(facts.scholarships.length).toBeGreaterThan(0);
+    expect(s.scholarshipNotes).toEqual(standardSummary(facts).scholarshipNotes);
+  });
+
   it("rejects numbers not in facts", () => {
     expect(validateAiSummary({ ...good, whereYouStand: "You have a 92.5% aggregate." }, facts)).toBeNull();
   });
