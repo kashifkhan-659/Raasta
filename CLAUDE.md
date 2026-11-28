@@ -33,7 +33,7 @@ npm run build      # must pass before every push
 7. **Hackathon rules:** small, frequent commits pushed every 1–3 hours (no single dump); no pre-made full website templates; public repo; README kept current.
 8. **Scope:** build P0 first. Check the cut list in `docs/plan.md` before adding anything. No accounts, no database, no "chance of admission", no academies.
 9. **Copy:** "estimated aggregate", never "your merit" or "your chance". Show the disclaimer on the plan and summary.
-10. **Images:** never download or copy images, icons or layouts from other websites yourself, and no photos of people. Allowed: `public/assets/` (original), `lucide-react`, and official university logos/campus photos the human placed in `public/assets/universities-official/` (see `docs/ui.md` §6). Fall back to the monogram badge if a file is missing.
+10. **Images:** no photos of people, and never copy layouts or design artwork from other websites. Allowed: `public/assets/` (original), `lucide-react`, and university logos/campus photos in `public/assets/universities-official/<id>/` (`logo.png`, `photo.jpg`). Claude may fetch these when the owner asks, only from (a) the university's official website or (b) freely licensed (CC/PD) files on Wikimedia Commons/Wikipedia; never bypass a block (403, bot check). Review every image by eye before keeping it, convert logos to PNG (no SVG served), and record each file's source, author and licence in `credits.json` (shown on the page) and `data/README.md`. Fall back to the monogram badge if a file is missing.
 
 ## Code conventions
 

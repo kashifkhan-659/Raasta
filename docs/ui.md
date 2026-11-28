@@ -72,7 +72,7 @@ Mobile first: design at 375px, bottom tab bar, thumb-sized buttons (min 44px).
 
 ## 6. Real university logos and campus photos
 
-Claude Code cannot download these (no open internet in its workspace). The **human** runs one script on their own computer:
+Either the human runs the script below, or Claude fetches them when the owner asks (CLAUDE.md rule 10: official site or CC/PD Wikimedia files only, never bypassing a block). The script:
 
 ```
 node scripts/fetch-uni-assets.mjs
@@ -91,7 +91,7 @@ Claude Code rules:
 - `<UniHero id/>` uses `photo.*` with a soft teal gradient overlay so text stays readable (contrast >= 4.5:1) and falls back to the `contours` pattern.
 - Show logos on a white rounded tile (never recolour or crop them), at least 40px tall, `alt="{University name} logo"`.
 - Photos: `next/image`, lazy loaded, `sizes` set, no layout shift.
-- Do not commit anything to `universities-official/` that the human did not review.
+- Do not commit anything to `universities-official/` that was not reviewed by eye (by the human, or by Claude when the owner delegated it), and keep `credits.json` in sync with the files.
 
 ## 7. Claude Code prompt (paste this at the start of Phase 1)
 
