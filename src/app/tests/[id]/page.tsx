@@ -5,7 +5,8 @@ import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { SourceLine, SourceList, domainOf } from "@/components/SourceLine";
 import { ExternalLink, StageIcon, UniBadge } from "@/components/Visuals";
 import { YoutubeList } from "@/components/YoutubeList";
-import { getResources, getTest, getTests, getUniversity, lastResearched } from "@/lib/data";
+import { SectionNav } from "@/components/SectionNav";
+import { getYoutube, getResources, getTest, getTests, getUniversity, lastResearched } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 
 export const generateStaticParams = () => getTests().map((t) => ({ id: t.id }));
@@ -32,9 +33,21 @@ export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
       ].filter((r): r is [string, string] => r[1] !== undefined) as [string, string][])
     : [];
   const resources = getResources().filter((r) => r.forTests?.includes(t.id));
+  const hasFacts = Boolean(t.categories || t.passMarks || t.attempts || t.scoring || t.subjectsNote);
+  const nav = [
+    ...(rows.length ? [{ id: "format", label: "Format" }] : []),
+    ...(t.sections?.length ? [{ id: "subjects", label: "Subjects" }] : []),
+    ...(hasFacts ? [{ id: "facts", label: "Good to know" }] : []),
+    { id: "used-by", label: "Used by" },
+    { id: "official", label: "Official information" },
+    ...(resources.length ? [{ id: "resources", label: "Free resources" }] : []),
+    ...(getYoutube(t.id).length ? [{ id: "youtube", label: `Free on YouTube (${getYoutube(t.id).length})` }] : []),
+  ];
 
   return (
-    <article className="flex max-w-[720px] flex-col gap-8">
+    <div className="lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-10">
+    <SectionNav items={nav} />
+    <article className="flex max-w-[760px] min-w-0 flex-col gap-8">
       <header className="flex flex-col gap-2">
         <Link href="/tests" className="link text-sm">
           ← All tests
@@ -53,7 +66,7 @@ export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
       {t.notes && <p className="rounded-ctl bg-info-bg p-3 text-info">{t.notes}</p>}
 
       {rows.length > 0 && (
-        <section className="flex flex-col gap-3">
+        <section id="format" className="flex scroll-mt-24 flex-col gap-3">
           <h2 className="h2">Format</h2>
           <table className="w-full text-left tabular">
             <tbody>
@@ -70,8 +83,8 @@ export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
         </section>
       )}
 
-      {t.sections?.map((s) => (
-        <section key={s.stream} className="flex flex-col gap-3">
+      {t.sections?.map((s, i) => (
+        <section key={s.stream} id={i === 0 ? "subjects" : undefined} className="flex scroll-mt-24 flex-col gap-3">
           <h2 className="h3">Subjects: {s.stream}</h2>
           <table className="w-full text-left tabular">
             <thead>
@@ -96,8 +109,8 @@ export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
         </section>
       ))}
 
-      {(t.categories || t.passMarks || t.attempts || t.scoring || t.subjectsNote) && (
-        <section className="flex flex-col gap-2">
+      {hasFacts && (
+        <section id="facts" className="flex scroll-mt-24 flex-col gap-2">
           <h2 className="h2">Good to know</h2>
           {t.categories && <p>Categories: {t.categories.join(", ")}.</p>}
           {t.passMarks && (
@@ -111,7 +124,7 @@ export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
         </section>
       )}
 
-      <section className="flex flex-col gap-2">
+      <section id="used-by" className="flex scroll-mt-24 flex-col gap-2">
         <h2 className="h2">Used by</h2>
         <ul className="flex flex-wrap gap-2">
           {t.usedBy.map((u) => (
@@ -125,7 +138,7 @@ export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
         </ul>
       </section>
 
-      <section className="card flex flex-col gap-2">
+      <section id="official" className="card flex scroll-mt-24 flex-col gap-2">
         <h2 className="h3">Official information</h2>
         {t.officialUrl ? (
           <ExternalLink href={t.officialUrl}>{domainOf(t.officialUrl)}</ExternalLink>
@@ -138,7 +151,7 @@ export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
       </section>
 
       {resources.length > 0 && (
-        <section className="flex flex-col gap-3">
+        <section id="resources" className="flex scroll-mt-24 flex-col gap-3">
           <h2 className="h2">Free resources</h2>
           <ul className="flex flex-col gap-2">
             {resources.map((r) => (
@@ -160,5 +173,6 @@ export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
         <SourceList sources={t.sources} />
       </footer>
     </article>
+    </div>
   );
 }

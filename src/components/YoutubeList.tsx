@@ -17,7 +17,7 @@ export function YoutubeList({ testId }: { testId: string }) {
   const checked = links.map((l) => l.verifiedOn).sort()[0];
   const channels = [...new Map(links.map((l) => [l.channelUrl, l.channel])).entries()];
   return (
-    <section aria-labelledby="yt-h" className="flex flex-col gap-4">
+    <section id="youtube" aria-labelledby="yt-h" className="flex scroll-mt-24 flex-col gap-4">
       <div className="flex flex-col gap-1">
         <h2 id="yt-h" className="h2">
           Free on YouTube

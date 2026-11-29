@@ -7,6 +7,7 @@ import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { FormulaBar } from "@/components/FormulaBar";
 import { SourceList, domainOf } from "@/components/SourceLine";
 import { ExternalLink, UniBadge, UniHero } from "@/components/Visuals";
+import { SectionNav } from "@/components/SectionNav";
 import { getScholarships, getTest, getUniversities, getUniversity } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 
@@ -30,9 +31,25 @@ export default async function UniversityPage({ params }: PageProps<"/universitie
   const testIds = [...new Set([...u.formulas.flatMap((f) => f.testIds), ...(u.testIds ?? [])])];
   const aid = getScholarships().filter((s) => s.universityId === u.id);
   const hasCalc = u.formulas.length > 0;
+  const hasEligibility = Boolean(u.minEligibility || u.groupRules?.length || u.fieldsNote);
+  const nav = [
+    ...(u.noFormula && u.admissionNote ? [{ id: "no-formula", label: "Admission basis" }] : []),
+    ...(u.formulas.length ? [{ id: "formula", label: "Merit formula" }] : []),
+    ...(hasCalc ? [{ id: "calculator", label: "Calculator" }] : []),
+    { id: "tests", label: "Tests accepted" },
+    ...(hasEligibility ? [{ id: "eligibility", label: "Eligibility" }] : []),
+    ...(aid.length ? [{ id: "aid", label: "Financial aid" }] : []),
+    { id: "contact", label: "Official links" },
+  ];
 
   return (
-    <article className="flex max-w-[720px] flex-col gap-8">
+    <div className="lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-10">
+    <SectionNav items={nav}>
+      <ExternalLink href={u.admissionsUrl} className="mx-0 text-sm">
+        Official site
+      </ExternalLink>
+    </SectionNav>
+    <article className="flex max-w-[760px] min-w-0 flex-col gap-8">
       <header className="flex flex-col gap-3">
         <Link href="/universities" className="link self-start text-sm">
           ← All universities
@@ -61,14 +78,14 @@ export default async function UniversityPage({ params }: PageProps<"/universitie
       </header>
 
       {u.noFormula && u.admissionNote && (
-        <section className="card flex flex-col gap-2 bg-info-bg">
+        <section id="no-formula" className="card flex scroll-mt-24 flex-col gap-2 bg-info-bg">
           <h2 className="h3">No published aggregate formula</h2>
           <p>{u.admissionNote}</p>
         </section>
       )}
 
       {u.formulas.length > 0 && (
-        <section className="flex flex-col gap-4">
+        <section id="formula" className="flex scroll-mt-24 flex-col gap-4">
           <h2 className="h2">Merit formula{u.formulas.length > 1 ? "s" : ""}</h2>
           {u.formulas.map((f) => (
             <div key={f.id} className="card flex flex-col gap-3">
@@ -94,13 +111,13 @@ export default async function UniversityPage({ params }: PageProps<"/universitie
       )}
 
       {hasCalc && (
-        <section id="calculator" className="flex scroll-mt-20 flex-col gap-4">
+        <section id="calculator" className="flex scroll-mt-24 flex-col gap-4">
           <h2 className="h2">Calculator</h2>
           <AggregateCalculator universityId={u.id} />
         </section>
       )}
 
-      <section className="flex flex-col gap-3">
+      <section id="tests" className="flex scroll-mt-24 flex-col gap-3">
         <h2 className="h2">Tests accepted</h2>
         <p className="text-sm text-muted">The first test listed for each programme is the main one; the rest are accepted alternatives.</p>
         <ul className="flex flex-wrap gap-2">
@@ -117,8 +134,8 @@ export default async function UniversityPage({ params }: PageProps<"/universitie
         </ul>
       </section>
 
-      {(u.minEligibility || u.groupRules?.length || u.fieldsNote) && (
-        <section className="flex flex-col gap-2">
+      {hasEligibility && (
+        <section id="eligibility" className="flex scroll-mt-24 flex-col gap-2">
           <h2 className="h2">Eligibility notes</h2>
           {u.minEligibility && <p>{u.minEligibility}</p>}
           {u.groupRules?.map((g) => (
@@ -129,7 +146,7 @@ export default async function UniversityPage({ params }: PageProps<"/universitie
       )}
 
       {aid.length > 0 && (
-        <section className="flex flex-col gap-2">
+        <section id="aid" className="flex scroll-mt-24 flex-col gap-2">
           <h2 className="h2">Financial aid</h2>
           {aid.map((s) => (
             <p key={s.id}>
@@ -141,7 +158,7 @@ export default async function UniversityPage({ params }: PageProps<"/universitie
         </section>
       )}
 
-      <section className="card flex flex-col gap-2">
+      <section id="contact" className="card flex scroll-mt-24 flex-col gap-2">
         <h2 className="h3">Official links and contact</h2>
         <ExternalLink href={u.admissionsUrl}>Admissions: {domainOf(u.admissionsUrl)}</ExternalLink>
         {u.applyUrl && <ExternalLink href={u.applyUrl}>Apply: {domainOf(u.applyUrl)}</ExternalLink>}
@@ -175,5 +192,6 @@ export default async function UniversityPage({ params }: PageProps<"/universitie
         <SourceList sources={u.sources} />
       </footer>
     </article>
+    </div>
   );
 }

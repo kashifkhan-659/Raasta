@@ -22,6 +22,7 @@ import { ConfidenceBadge } from "./ConfidenceBadge";
 import { Disclaimer } from "./Disclaimer";
 import { MilestoneTimeline } from "./MilestoneTimeline";
 import { SampleButton } from "./SampleButton";
+import { SectionNav } from "./SectionNav";
 import { SourceLine, domainOf } from "./SourceLine";
 import { EmptyState, ExternalLink, UniBadge } from "./Visuals";
 import { useProfile } from "./useProfile";
@@ -92,12 +93,31 @@ function Plan({ p }: { p: Profile }) {
   const starred = matches.filter((m) => shortlist.includes(m.university.id));
   const others = matches.filter((m) => !shortlist.includes(m.university.id));
 
+  const navItems = [
+    ...(warnings.length ? [{ id: "groups-sec", label: mismatch ? "Check your group" : "Group requirements" }] : []),
+    ...SECTIONS.map(([id, label]) => ({ id, label })),
+  ];
+
   return (
-    <div className="flex flex-col gap-10 pb-24 md:pb-0">
+    <div className="lg:grid lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-10">
+    <SectionNav items={navItems}>
+      <div className="flex flex-col gap-2 border-t border-line pt-4">
+        <Link href="/summary" className="btn-primary btn-shine">
+          <FileText size={18} aria-hidden /> Generate my summary
+        </Link>
+        <button type="button" className="btn-secondary" onClick={share}>
+          <Link2 size={16} aria-hidden /> {shared ? "Link copied" : "Share plan"}
+        </button>
+        <Link href="/start" className="btn-ghost">
+          <Pencil size={16} aria-hidden /> Edit answers
+        </Link>
+      </div>
+    </SectionNav>
+    <div className="flex min-w-0 flex-col gap-10 pb-24 lg:pb-0">
       <header className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="h1">Your plan</h1>
-          <div className="no-print flex flex-wrap gap-2">
+          <div className="no-print flex flex-wrap gap-2 lg:hidden">
             <button type="button" className="btn-secondary" onClick={share} aria-describedby="share-note">
               <Link2 size={16} aria-hidden /> {shared ? "Link copied" : "Share plan"}
             </button>
@@ -120,7 +140,7 @@ function Plan({ p }: { p: Profile }) {
         <p id="share-note" className="sr-only">
           The share link includes your stage, group and fields, but not your marks.
         </p>
-        <nav aria-label="Plan sections" className="no-print flex flex-wrap gap-2">
+        <nav aria-label="Plan sections" className="no-print flex flex-wrap gap-2 lg:hidden">
           {SECTIONS.map(([id, label]) => (
             <a key={id} href={`#${id}`} className="chip min-h-11 px-4 hover:border-primary">
               {label}
@@ -131,8 +151,9 @@ function Plan({ p }: { p: Profile }) {
 
       {warnings.length > 0 && (
         <section
+          id="groups-sec"
           aria-labelledby="groups"
-          className={`card flex flex-col gap-2 ${mismatch ? "border-warning bg-warning-bg" : "border-info bg-info-bg"}`}
+          className={`card flex scroll-mt-24 flex-col gap-2 ${mismatch ? "border-warning bg-warning-bg" : "border-info bg-info-bg"}`}
         >
           <h2 id="groups" className={`h3 flex items-center gap-2 ${mismatch ? "text-warning" : "text-info"}`}>
             {mismatch ? <AlertTriangle size={20} aria-hidden /> : <Info size={20} aria-hidden />}
@@ -150,14 +171,14 @@ function Plan({ p }: { p: Profile }) {
         </section>
       )}
 
-      <section id="roadmap" aria-labelledby="roadmap-h" className="reveal flex scroll-mt-20 flex-col gap-4">
+      <section id="roadmap" aria-labelledby="roadmap-h" className="reveal flex scroll-mt-24 flex-col gap-4">
         <h2 id="roadmap-h" className="h2">
           Roadmap
         </h2>
         <MilestoneTimeline groups={milestonesFor(p)} oa={oaLevelMilestones(p)} cambridge={p.system === "cambridge"} />
       </section>
 
-      <section id="universities" aria-labelledby="uni-h" className="flex scroll-mt-20 flex-col gap-4">
+      <section id="universities" aria-labelledby="uni-h" className="flex scroll-mt-24 flex-col gap-4">
         <div>
           <h2 id="uni-h" className="h2">
             Universities for {p.fields.map(fieldName).join(" + ")}
@@ -181,7 +202,7 @@ function Plan({ p }: { p: Profile }) {
         </ul>
       </section>
 
-      <section id="tests" aria-labelledby="tests-h" className="flex scroll-mt-20 flex-col gap-4">
+      <section id="tests" aria-labelledby="tests-h" className="flex scroll-mt-24 flex-col gap-4">
         <h2 id="tests-h" className="h2">
           Tests to prepare
         </h2>
@@ -221,7 +242,7 @@ function Plan({ p }: { p: Profile }) {
         )}
       </section>
 
-      <section id="scholarships" aria-labelledby="sch-h" className="flex scroll-mt-20 flex-col gap-4">
+      <section id="scholarships" aria-labelledby="sch-h" className="flex scroll-mt-24 flex-col gap-4">
         <h2 id="sch-h" className="h2">
           Scholarships that fit you
         </h2>
@@ -254,11 +275,12 @@ function Plan({ p }: { p: Profile }) {
 
       <Disclaimer />
 
-      <div className="no-print fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-bg/95 p-3 backdrop-blur md:static md:border-0 md:bg-transparent md:p-0">
-        <Link href="/summary" className="btn-primary btn-shine btn-shine w-full text-lg md:w-auto">
+      <div className="no-print fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-bg/95 p-3 backdrop-blur lg:hidden">
+        <Link href="/summary" className="btn-primary btn-shine w-full text-lg">
           <FileText size={20} aria-hidden /> Generate my summary
         </Link>
       </div>
+    </div>
     </div>
   );
 }
