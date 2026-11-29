@@ -223,9 +223,24 @@ export const ResourceSchema = z.object({
   verifiedOn: IsoDate.nullable(),
 });
 
+export const YoutubeSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  youtubeTitle: z.string(),
+  channel: z.string(),
+  channelUrl: z.url(),
+  kind: z.enum(["playlist", "video"]),
+  category: z.enum(["past-papers", "marathon", "mock-test", "lectures"]),
+  url: z.url().refine((u) => u.startsWith("https://www.youtube.com/"), "YouTube links only"),
+  forTests: z.array(z.string()).min(1),
+  videosAtCheck: z.number().int().positive().optional(),
+  verifiedOn: IsoDate,
+  verifiedBy: z.string(),
+});
+
 export const ResourcesFileSchema = z.object({
   resources: z.array(ResourceSchema),
-  youtube: z.array(z.unknown()),
+  youtube: z.array(YoutubeSchema),
 });
 
 // ---------- boards ----------
@@ -297,6 +312,7 @@ export type Milestone = z.infer<typeof MilestoneSchema>;
 export type Roadmap = z.infer<typeof RoadmapFileSchema>;
 export type Careers = z.infer<typeof CareersFileSchema>;
 export type Resource = z.infer<typeof ResourceSchema>;
+export type YoutubeLink = z.infer<typeof YoutubeSchema>;
 export type Boards = z.infer<typeof BoardsFileSchema>;
 export type Marks = z.infer<typeof MarksSchema>;
 export type TestScore = z.infer<typeof TestScoreSchema>;

@@ -36,5 +36,7 @@ export const getRoadmap = () => roadmap;
 export const getCareers = () => careers;
 export const getField = (id: string) => careers.fields.find((f) => f.id === id);
 export const getResources = () => resources.resources;
+export const getYoutube = (testId: string) => resources.youtube.filter((y) => y.forTests.includes(testId));
+export const getAllYoutube = () => resources.youtube;
 export const getBoards = () => boards;
 export const getBoard = (id: string) => boards.boards.find((b) => b.id === id);

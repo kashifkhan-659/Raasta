@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { computeAggregate } from "./aggregate";
-import { getCareers, getResources, getRoadmap, getScholarships, getTest, getTests, getUniversities, getUniversity } from "./data";
+import { getAllYoutube, getCareers, getResources, getRoadmap, getScholarships, getTest, getTests, getUniversities, getUniversity } from "./data";
 
 describe("data integrity", () => {
   it("computable formulas have known weights summing to 100", () => {
@@ -34,6 +34,7 @@ describe("data integrity", () => {
     for (const s of getScholarships()) if (s.universityId) expect(getUniversity(s.universityId)).toBeDefined();
     for (const f of getCareers().fields) for (const t of f.testIds) expect(getTest(t), `${f.id}→${t}`).toBeDefined();
     for (const r of getResources()) for (const t of r.forTests ?? []) expect(getTest(t)).toBeDefined();
+    for (const y of getAllYoutube()) for (const t of y.forTests) expect(getTest(t), `${y.id}→${t}`).toBeDefined();
   });
 
   it("ids are unique", () => {
@@ -74,5 +75,14 @@ describe("GIKI split (SSC 5 / HSSC 10 / test 85)", () => {
 describe("UI assets", () => {
   it("every university has a monogram badge (UniBadge fallback)", () => {
     for (const u of getUniversities()) expect(fs.existsSync(path.join("public/assets/universities", `${u.id}.svg`)), u.id).toBe(true);
+  });
+});
+
+describe("YouTube links", () => {
+  it("unique ids and urls, each verified", () => {
+    const yt = getAllYoutube();
+    expect(new Set(yt.map((y) => y.id)).size).toBe(yt.length);
+    expect(new Set(yt.map((y) => y.url)).size).toBe(yt.length);
+    for (const y of yt) expect(y.verifiedBy.length, y.id).toBeGreaterThan(0);
   });
 });
