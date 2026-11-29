@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AlertTriangle, ChevronRight, FileText, Info, Link2, Pencil, Star } from "lucide-react";
 import { fmt } from "@/lib/aggregate";
-import { getBoard, getBoards, getRoadmap, getTest } from "@/lib/data";
+import { getBoard, getBoards, getRoadmap, getTest, getYoutube } from "@/lib/data";
 import {
   estimateFor,
   fieldName,
@@ -195,6 +195,9 @@ function Plan({ p }: { p: Profile }) {
                   <span>
                     <span className="block font-bold">{g.test.name}</span>
                     <span className="text-sm text-muted">Main test for {g.universities.map((u) => u.name).join(", ")}</span>
+                    {getYoutube(g.test.id).length > 0 && (
+                      <span className="block text-sm text-primary">{getYoutube(g.test.id).length} free YouTube links (past papers, marathons, mocks)</span>
+                    )}
                   </span>
                   <ChevronRight className="shrink-0 text-primary" size={18} aria-hidden />
                 </Link>

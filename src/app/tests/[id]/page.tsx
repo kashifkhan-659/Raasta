@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ConfidenceBadge } from "@/components/ConfidenceBadge";
 import { SourceLine, SourceList, domainOf } from "@/components/SourceLine";
 import { ExternalLink, StageIcon, UniBadge } from "@/components/Visuals";
+import { YoutubeList } from "@/components/YoutubeList";
 import { getResources, getTest, getTests, getUniversity, lastResearched } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 
@@ -151,6 +152,8 @@ export default async function TestPage({ params }: PageProps<"/tests/[id]">) {
           </ul>
         </section>
       )}
+
+      <YoutubeList testId={t.id} />
 
       <footer className="text-sm text-muted">
         Researched {formatDate(lastResearched)}.
