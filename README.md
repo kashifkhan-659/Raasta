@@ -24,7 +24,7 @@ While building our dataset we found, for example:
 3. **Builds your plan:** a roadmap of what to do at each stage, the universities that match, and the main test for each university on your shortlist.
 4. **Calculates your estimated aggregate** with each university's formula, and the **test score you need** for a target aggregate.
 5. **Scholarships, live-checked:** AI reads the scholarship's official page on demand and reports the deadline and status, quoting evidence from that page.
-6. **Free prep on YouTube:** each test page lists past-paper playlists, marathons and mock tests from popular coaching channels (Hashim Zia/Mathsflix, PASS Education System, Bilal Zia), each link checked to open and match its title.
+6. **Free prep on YouTube:** each test page lists past-paper playlists, marathons and mock tests from popular coaching channels (Hashim Zia/Mathsflix, PASS Education System, Bilal Zia, Physics In Seconds/Ustaad Jee, Physics Wallah), each link checked to open and match its title.
 7. **Your summary:** an AI-written plan from our verified facts (with a standard fallback), printable as a PDF.
 
 **Trust layer:** every number shows its source, a confidence badge (Verified / Reported / Unconfirmed) and the date we last checked it. Unconfirmed formulas are never used to calculate.
