@@ -27,7 +27,7 @@ export function UniversityBrowser() {
           {[{ id: "all" as const, name: "All" }, ...fields].map((f) => (
             <label key={f.id} className="cursor-pointer">
               <input type="radio" name="field" className="peer sr-only" checked={field === f.id} onChange={() => setField(f.id)} />
-              <span className="chip min-h-11 px-4 transition-colors hover:border-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">
+              <span className="chip min-h-11 px-4 transition-colors hover:border-primary peer-checked:border-primary peer-checked:bg-primary-fill peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">
                 {f.name}
               </span>
             </label>

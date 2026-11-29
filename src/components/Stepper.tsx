@@ -8,9 +8,9 @@ export function Stepper({ step, total, label }: { step: number; total: number; l
         <span className="sr-only">: {label}</span>
       </p>
       <div className="relative h-2 rounded-full bg-[repeating-linear-gradient(90deg,var(--border)_0_6px,transparent_6px_12px)]" aria-hidden="true">
-        <div className="absolute inset-y-0 left-0 rounded-full bg-primary transition-[width] duration-300" style={{ width: `${pct}%` }} />
+        <div className="absolute inset-y-0 left-0 rounded-full bg-primary-fill transition-[width] duration-300" style={{ width: `${pct}%` }} />
         <span
-          className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-accent transition-[left] duration-300"
+          className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-on-accent bg-accent transition-[left] duration-300"
           style={{ left: `${pct}%` }}
         />
       </div>

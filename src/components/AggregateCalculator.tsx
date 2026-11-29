@@ -9,7 +9,7 @@ import { EmptyState, ExternalLink } from "./Visuals";
 
 const LABEL = { ssc: "Matric", hssc: "HSSC", test: "Test" } as const;
 // Same colours as FormulaBar so the result reads against the formula.
-const SEG_CLS = { ssc: "bg-accent", hssc: "bg-info", test: "bg-primary" } as const;
+const SEG_CLS = { ssc: "bg-accent", hssc: "bg-info-fill", test: "bg-primary-fill" } as const;
 const EMPTY: MarksDraft = { obtained: "", total: "" };
 
 export function AggregateCalculator({ universityId }: { universityId: string }) {

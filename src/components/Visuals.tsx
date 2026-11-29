@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { logoOnDark, officialAsset, uniTint } from "@/lib/theme";
 import type { FieldId, Stage } from "@/lib/schemas";
@@ -12,7 +12,7 @@ export function UniBadge({ id, name, size = 56, className = "" }: { id: string; 
   const width = logo ? Math.round(size * Math.min(2.4, Math.max(1, logoAspect * 0.8))) : size;
   return (
     <span
-      className={`badge-pop inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[22%] ${logo && logoOnDark(id) ? "bg-primary" : "bg-white"} ${className}`}
+      className={`badge-pop inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[22%] ${logo && logoOnDark(id) ? "bg-primary-fill" : "bg-white"} ${className}`}
       style={{ width, height: size, borderRadius: Math.round(size * 0.24), boxShadow: `0 0 0 2px ${ring}33` }}
     >
       {logo ? (
@@ -29,13 +29,13 @@ export function UniHero({ id, children }: { id: string; children: ReactNode }) {
   const { photo, photoCredit } = officialAsset(id);
   const tint = uniTint(id);
   return (
-    <div className="relative overflow-hidden rounded-card border border-line" style={{ backgroundColor: tint.soft }}>
+    <div className="relative overflow-hidden rounded-card border border-line bg-(--tint) dark:bg-surface" style={{ "--tint": tint.soft } as CSSProperties}>
       <div aria-hidden className="h-2" style={{ backgroundColor: tint.ink }} />
       {photo ? (
         <>
           <Image src={photo} alt="" fill sizes="(min-width: 1040px) 1040px, 100vw" className="object-cover" />
           {/* Dark where the text sits (left), photo shows through on the right; text contrast stays >= 4.5:1. */}
-          <div aria-hidden className="absolute inset-0 bg-linear-to-t from-primary via-primary/85 to-primary/25 sm:bg-linear-to-r sm:via-primary/80 sm:to-primary/20" />
+          <div aria-hidden className="absolute inset-0 bg-linear-to-t from-primary-fill via-primary-fill/85 to-primary-fill/25 sm:bg-linear-to-r sm:via-primary-fill/80 sm:to-primary-fill/20" />
         </>
       ) : (
         <div aria-hidden className="bg-contours absolute inset-0" />
@@ -95,7 +95,7 @@ const EMPTY = {
 export function EmptyState({ kind, title, children }: { kind: keyof typeof EMPTY; title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-card border border-dashed border-line-strong bg-surface p-6 text-center">
-      <Image src={EMPTY[kind]} alt="" width={160} height={120} />
+      <Image src={EMPTY[kind]} alt="" width={160} height={120} className="rounded-ctl bg-paper" />
       <p className="text-lg font-bold">{title}</p>
       {children && <div className="flex max-w-prose flex-col items-center gap-3 text-muted">{children}</div>}
     </div>

@@ -2,6 +2,9 @@
 /* Hover lift, link grow, shine, path draw, reveal, focus ring, reduced motion (docs/ui.md §4). */
 @import "../../public/assets/motion.css";
 
+/* Dark mode is opt-in via <html data-theme="dark"> (set before paint in layout.tsx). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
   --bg: #fbfaf7;
   --surface: #ffffff;
@@ -20,6 +23,36 @@
   --danger-bg: #fdecea;
   --border: #d9dde1;
   --border-strong: #8c96a0;
+  /* Fills that carry white text, and text that sits on the yellow accent: fixed contrast in both themes. */
+  --primary-fill: #0e5e55;
+  --info-fill: #1e5aa8;
+  --on-accent: #16202a;
+  /* Light "paper" behind illustrations, so their dark strokes stay visible in dark mode. */
+  --paper: #fbfaf7;
+}
+
+/* Dark theme (screen only; print always uses the light tokens). Text tokens checked >= 4.5:1 on --bg and --surface. */
+@media screen {
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f1419;
+    --surface: #171e25;
+    --ink: #e8edf1;
+    --muted: #9fabb7;
+    --primary: #4fc1b1;
+    --primary-soft: #15302c;
+    --primary-fill: #0e6b61;
+    --success: #6fd394;
+    --success-bg: #12291b;
+    --info: #8ab8f2;
+    --info-bg: #142338;
+    --warning-text: #f2c66b;
+    --warning-bg: #2d2412;
+    --danger: #f59b92;
+    --danger-bg: #3a1a17;
+    --border: #2a343e;
+    --border-strong: #56636f;
+  }
 }
 
 @theme inline {
@@ -40,6 +73,10 @@
   --color-danger-bg: var(--danger-bg);
   --color-line: var(--border);
   --color-line-strong: var(--border-strong);
+  --color-primary-fill: var(--primary-fill);
+  --color-info-fill: var(--info-fill);
+  --color-on-accent: var(--on-accent);
+  --color-paper: var(--paper);
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --radius-card: 20px;
   --radius-ctl: 14px;
@@ -54,6 +91,21 @@ body {
   background: var(--bg);
   color: var(--ink);
   line-height: 1.5;
+}
+
+/* motion.css hard-codes light colours; route its hover states through the tokens so they also work in dark mode. */
+.hover-lift:hover,
+.hover-lift:focus-visible {
+  background-color: var(--primary-soft);
+  border-color: var(--primary);
+}
+.link-grow:hover,
+.link-grow:focus-visible {
+  color: var(--primary);
+  background-color: var(--primary-soft);
+}
+:focus-visible {
+  outline-color: var(--info);
 }
 
 .tabular {
@@ -74,7 +126,7 @@ body {
   @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-ctl px-5 py-2.5 font-medium transition-colors duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-primary text-white hover:bg-[color-mix(in_srgb,var(--primary)_85%,black)];
+  @apply btn bg-primary-fill text-white hover:bg-[color-mix(in_srgb,var(--primary-fill)_85%,black)];
 }
 @utility btn-secondary {
   @apply btn border border-line-strong bg-surface text-ink hover:bg-primary-soft;

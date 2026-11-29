@@ -1,9 +1,9 @@
 import type { Formula } from "@/lib/schemas";
 
 const SEG = [
-  { key: "ssc", label: "Matric", cls: "bg-accent text-ink" },
-  { key: "hssc", label: "HSSC", cls: "bg-info text-white" },
-  { key: "test", label: "Test", cls: "bg-primary text-white" },
+  { key: "ssc", label: "Matric", cls: "bg-accent text-on-accent" },
+  { key: "hssc", label: "HSSC", cls: "bg-info-fill text-white" },
+  { key: "test", label: "Test", cls: "bg-primary-fill text-white" },
 ] as const;
 
 /** Stacked bar of weights with text labels. Unknown (null) weights are listed, never drawn. */

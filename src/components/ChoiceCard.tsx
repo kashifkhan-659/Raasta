@@ -21,7 +21,7 @@ export function ChoiceCard({ type = "radio", name, value, checked, onChange, tit
       <span className="flex min-h-14 items-center gap-3 rounded-card border border-line bg-surface p-4 shadow-soft transition-colors duration-150 peer-checked:border-primary peer-checked:ring-2 peer-checked:ring-primary peer-checked:bg-primary-soft peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary hover:border-primary">
         <span
           aria-hidden
-          className={`flex size-6 shrink-0 items-center justify-center border-2 ${type === "radio" ? "rounded-full" : "rounded-md"} ${checked ? "border-primary bg-primary text-white" : "border-line-strong"}`}
+          className={`flex size-6 shrink-0 items-center justify-center border-2 ${type === "radio" ? "rounded-full" : "rounded-md"} ${checked ? "border-primary bg-primary-fill text-white" : "border-line-strong"}`}
         >
           {checked && <Check size={14} strokeWidth={3} />}
         </span>

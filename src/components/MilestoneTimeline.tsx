@@ -14,9 +14,9 @@ const DERIVED_TEXT = {
 
 function Kind({ kind }: { kind: string }) {
   return kind === "advice" ? (
-    <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-ink">Tip</span>
+    <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-on-accent">Tip</span>
   ) : (
-    <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-white">Fact</span>
+    <span className="rounded-full bg-primary-fill px-2 py-0.5 text-xs font-bold text-white">Fact</span>
   );
 }
 
@@ -32,7 +32,7 @@ export function MilestoneTimeline({ groups, oa, cambridge = false }: { groups: S
             <summary className="cursor-pointer list-none">
               <h3 className="inline text-lg font-bold">
                 {g.label}
-                {g.current && <span className="ml-2 rounded-full bg-accent px-2.5 py-0.5 align-middle text-xs font-bold text-ink">You are here</span>}
+                {g.current && <span className="ml-2 rounded-full bg-accent px-2.5 py-0.5 align-middle text-xs font-bold text-on-accent">You are here</span>}
               </h3>
               <span className="ml-2 text-sm text-muted group-open:hidden">
                 {g.items.length} item{g.items.length === 1 ? "" : "s"}, tap to open

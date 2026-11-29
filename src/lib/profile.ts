@@ -106,3 +106,17 @@ export function decodeShare(code: string): Profile | null {
     return null;
   }
 }
+
+// ---------- theme ----------
+/** Same key is read by the pre-paint script in app/layout.tsx (keep in sync). */
+export const THEME_KEY = "raasta.theme";
+export type Theme = "light" | "dark";
+
+export function saveTheme(t: Theme): void {
+  try {
+    localStorage.setItem(THEME_KEY, t);
+  } catch {
+    // Private mode: the theme still applies for this page view.
+  }
+  document.documentElement.dataset.theme = t;
+}

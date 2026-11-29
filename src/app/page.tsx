@@ -85,7 +85,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section aria-labelledby="why" className="relative overflow-hidden rounded-card bg-primary p-6 text-white sm:p-8">
+      <section aria-labelledby="why" className="relative overflow-hidden rounded-card bg-primary-fill p-6 text-white sm:p-8">
         <div aria-hidden className="bg-dots absolute inset-0 opacity-40 invert" />
         <div className="relative flex flex-col gap-3">
           <h2 id="why" className="h3 flex items-center gap-2">
