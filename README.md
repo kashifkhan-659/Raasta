@@ -1,6 +1,6 @@
 # Raasta: Matric se university tak, one clear path
 
-> **Live demo:** `<ADD VERCEL URL>` · **No login needed.** Tap **"Try with a sample student"** to see a full plan instantly.
+> **Live demo:** https://raasta-topaz-rho.vercel.app · **No login needed.** Tap **"Try with a sample student"** to see a full plan instantly.
 > **Theme:** 03: Education & Future of Learning · GDG on Campus COMSATS Lahore, *Problem to Product* 2026
 
 <!-- Add a screenshot or GIF of the core flow here -->
@@ -24,7 +24,8 @@ While building our dataset we found, for example:
 3. **Builds your plan:** a roadmap of what to do at each stage, the universities that match, and the main test for each university on your shortlist.
 4. **Calculates your estimated aggregate** with each university's formula, and the **test score you need** for a target aggregate.
 5. **Scholarships, live-checked:** AI reads the scholarship's official page on demand and reports the deadline and status, quoting evidence from that page.
-6. **Your summary:** an AI-written plan from our verified facts (with a standard fallback), printable as a PDF.
+6. **Free prep on YouTube:** each test page lists past-paper playlists, marathons and mock tests from popular coaching channels (Hashim Zia/Mathsflix, PASS Education System, Bilal Zia), each link checked to open and match its title.
+7. **Your summary:** an AI-written plan from our verified facts (with a standard fallback), printable as a PDF.
 
 **Trust layer:** every number shows its source, a confidence badge (Verified / Reported / Unconfirmed) and the date we last checked it. Unconfirmed formulas are never used to calculate.
 
@@ -62,7 +63,7 @@ git clone https://github.com/kashifkhan-659/Raasta.git && cd Raasta
 npm install
 cp .env.example .env.local   # add your own GROQ_API_KEY (GROQ_MODEL optional)
 npm run dev                  # http://localhost:3000
-npm test                     # 65 unit tests: calculator fixtures, data integrity, matching, live-check, summary
+npm test                     # 71 unit tests: calculator fixtures, data integrity, matching, live-check, summary
 npm run typecheck && npm run lint && npm run build
 ```
 
