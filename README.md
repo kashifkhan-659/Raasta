@@ -3,7 +3,41 @@
 > **Live demo:** https://raasta-topaz-rho.vercel.app · **No login needed.** Tap **"Try with a sample student"** to see a full plan instantly.
 > **Theme:** 03: Education & Future of Learning · GDG on Campus COMSATS Lahore, *Problem to Product* 2026
 
-<!-- Add a screenshot or GIF of the core flow here -->
+![Raasta landing page: pick your class, see the path from Matric to university](docs/screenshots/landing.webp)
+
+<table>
+  <tr>
+    <td width="25%"><img src="docs/screenshots/m-plan.webp" alt="My Plan on a phone: roadmap with You are here marker and Fact tags" /></td>
+    <td width="25%"><img src="docs/screenshots/m-calculator.webp" alt="Calculator on a phone: estimated aggregate 74.23% with breakdown and test score needed for 80%" /></td>
+    <td width="25%"><img src="docs/screenshots/m-summary.webp" alt="AI summary on a phone, written only from the plan's facts, with print and copy buttons" /></td>
+    <td width="25%"><img src="docs/screenshots/m-dark-test.webp" alt="MDCAT page in dark mode: free YouTube mock tests and marathons" /></td>
+  </tr>
+  <tr>
+    <td align="center">My plan</td>
+    <td align="center">Aggregate calculator</td>
+    <td align="center">AI summary</td>
+    <td align="center">Free YouTube prep (dark mode)</td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>More screenshots (desktop)</strong></summary>
+
+**My plan:** "On this page" sidebar, starred shortlist with official logos and estimated aggregates
+![My plan on desktop](docs/screenshots/plan.webp)
+
+**University page:** campus photo (credited), confidence badge, official site link
+![NUST page](docs/screenshots/university.webp)
+
+**Entry test page:** free past papers, marathons and mock tests on YouTube, each link checked
+![NUST NET page with YouTube resources](docs/screenshots/youtube.webp)
+
+**Dark mode:** university list with campus photos
+![Universities in dark mode](docs/screenshots/dark-universities.webp)
+
+</details>
+
+Screenshots use the built-in sample student (Hamza, made-up marks).
 
 ## The problem
 
@@ -45,7 +79,7 @@ While building our dataset we found, for example:
 
 ```
 data/                 universities, tests, scholarships, roadmap, careers, resources, boards (+ data/README.md)
-docs/                 prd, architecture, design, ui, plan, memory, validation
+docs/                 prd, architecture, design, ui, plan, memory, validation, screenshots
 src/app/              pages: / · start · quiz · plan · universities/[id] · tests/[id] · scholarships · summary · about
 src/app/api/          scholarship-check (AI live-check) · summary (AI summary with fallback)
 src/components/       UI (wizard, calculator, timeline, live-check, summary view, badges…)
