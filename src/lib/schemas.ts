@@ -229,6 +229,7 @@ export const YoutubeSchema = z.object({
   youtubeTitle: z.string(),
   channel: z.string(),
   channelUrl: z.url(),
+  note: z.string().optional(),
   kind: z.enum(["playlist", "video"]),
   category: z.enum(["past-papers", "marathon", "mock-test", "lectures"]),
   url: z.url().refine((u) => u.startsWith("https://www.youtube.com/"), "YouTube links only"),

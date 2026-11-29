@@ -51,6 +51,7 @@ export function YoutubeList({ testId }: { testId: string }) {
                       <span className="text-sm text-muted">
                         {l.channel} · {l.kind === "playlist" ? `playlist${l.videosAtCheck ? `, ${l.videosAtCheck} videos` : ""}` : "video"}
                       </span>
+                      {l.note && <span className="mt-1 text-xs text-warning">{l.note}</span>}
                     </span>
                     <ArrowUpRight size={16} className="mt-1 shrink-0 text-primary" aria-hidden />
                     <span className="sr-only">(opens YouTube in a new tab)</span>
